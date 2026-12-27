@@ -1,0 +1,307 @@
+OpenB cases, active, cases with residue (host/card/bfd/card-bfd/atomic), mean final milli for bfd ALL cases
+1-both 128 18 18 18 18 18 18 246.25
+1-busy 128 18 11 11 11 11 11 71.875
+1-clean 128 18 0 0 0 0 0 0
+1-quarantine 128 18 18 18 18 18 18 246.25
+1-sku 128 18 18 18 18 18 18 246.25
+1-uuid 128 18 0 0 0 0 0 0
+3-both 128 51 44 44 44 44 44 581.406
+3-busy 128 51 26 26 26 26 26 176.016
+3-clean 128 51 0 0 0 0 0 0
+3-quarantine 128 51 44 44 44 44 44 581.406
+3-sku 128 51 44 44 44 44 44 581.406
+3-uuid 128 51 0 0 0 0 0 0
+both 128 128 15 15 15 15 15 953.125
+busy 128 128 35 35 35 35 35 2452.266
+clean 128 128 0 0 0 0 0 0
+forward 64 64 0 0 0 0 0 0
+quarantine 128 128 41 41 41 41 41 6557.5
+reverse 64 64 0 0 0 0 0 0
+sku 128 128 11 11 11 11 11 664.062
+uuid 128 128 0 0 0 0 0 0
+old W/T/L and mean delta (final milli, area milli-waves, late pods), lower is better
+card host final 0 128 0 0
+card host area 1 125 2 19.9219
+card host late 0 128 0 0
+card-bfd bfd final 0 128 0 0
+card-bfd bfd area 0 124 4 32.5
+card-bfd bfd late 0 128 0 0
+atomic bfd final 0 128 0 0
+atomic bfd area 0 124 4 32.5
+atomic bfd late 0 128 0 0
+bfd host final 0 128 0 0
+bfd host area 2 126 0 -12.5781
+bfd host late 0 128 0 0
+atomic vs bfd, reload advantage, paired complete cases, mean GPU-weighted seconds 0 128 0.015371
+atomic vs bfd, reload advantage, paired complete cases, mean GPU-weighted seconds 38 128 0.004165
+stress W/T/L and mean delta (final milli, area milli-waves, late pods), lower is better
+card host final 0 768 0 0
+card host area 10 739 19 19.4401
+card host late 0 768 0 0
+card-bfd bfd final 0 767 1 0.2865
+card-bfd bfd area 12 690 66 50.7422
+card-bfd bfd late 0 767 1 0.0013
+atomic bfd final 0 767 1 0.2865
+atomic bfd area 12 692 64 49.3229
+atomic bfd late 0 767 1 0.0013
+bfd host final 28 738 2 -13.5286
+bfd host area 166 556 46 -182.0443
+bfd host late 0 740 28 0.0794
+atomic vs bfd, reload advantage, paired complete cases, mean GPU-weighted seconds 0 666 0.00974
+atomic vs bfd, reload advantage, paired complete cases, mean GPU-weighted seconds 38 666 0.00325
+all W/T/L and mean delta (final milli, area milli-waves, late pods), lower is better
+card host final 0 2432 0 0
+card host area 11 2400 21 7.1875
+card host late 0 2432 0 0
+card-bfd bfd final 0 2431 1 0.0905
+card-bfd bfd area 12 2350 70 17.7344
+card-bfd bfd late 0 2431 1 0.0004
+atomic bfd final 0 2431 1 0.0905
+atomic bfd area 12 2352 68 17.2862
+atomic bfd late 0 2431 1 0.0004
+bfd host final 42 2385 5 -5.3947
+bfd host area 183 2200 49 -60.7607
+bfd host late 0 2396 36 0.0284
+atomic vs bfd, reload advantage, paired complete cases, mean GPU-weighted seconds 0 985 0.008583
+atomic vs bfd, reload advantage, paired complete cases, mean GPU-weighted seconds 38 985 0.002739
+exception busy gpuspec33 first 527 atomic/bfd 6930 6710
+Philly audit [('attempts', 159351), ('eligible', 39479), ('empty_or_duplicate', 771), ('jobs', 117325), ('missing_time', 6969), ('nonpositive', 22), ('observed_hosts', 415), ('over_hosts', 238), ('over_inventory', 23004), ('resize', 21)]
+hourly triples 2517 of 2669
+single raw, new-conflicts, clean, same slots, same hosts, old-conflicts, same hosts despite conflict, one-slot conflict, gpu-weight at risk
+35355 226 35129 9217 10145 8731 183 7888 0.16212
+same hosts and changed slots 928
+multi raw, new-conflicts, clean, same slots, same hosts, old-conflicts, same hosts despite conflict, one-slot conflict, gpu-weight at risk
+4124 64 4060 921 1266 709 39 133 0.17143
+same hosts and changed slots 345
+multi-pass raw, new-conflicts, clean, same slots, same hosts, old-conflicts, same hosts despite conflict, one-slot conflict, gpu-weight at risk
+644 8 636 89 107 140 1 22 0.21465
+same hosts and changed slots 18
+multi clean, old-slot blockers spanning +/- seconds [(0, 709), (30, 527), (300, 351)]
+distinct sampled jobs, triples by count of incompatible inventory entries 1523 [(2, 26), (3, 2491)]
+Single-slot inventory-consistent age sensitivity, triples 2540
+120 joint, guard-add savings % vs additive -0.0545 0.0
+600 joint, guard-add savings % vs additive 0.2281 0.0577
+1800 joint, guard-add savings % vs additive 0.5863 0.3728
+1000 subset and interval checks passed
+exact mean host-seconds, delta vs fast, wins/ties/losses vs fast, mean release, victim seconds incl reload, regret, p95 release
+youngest 1579.13 345.17 307 1638 3089 17.3 540.97 367.61 28
+fast 1233.96 0 0 5034 0 11.75 528.95 22.44 23
+additive 1216.09 -17.86 625 4370 39 12.08 491.4 4.58 24
+guard-add 1211.52 -22.44 748 4286 0 12.15 482.67 0 24
+joint 1211.52 -22.44 748 4286 0 12.15 482.67 0 24
+guard 1211.52 -22.44 748 4286 0 12.15 482.67 0 24
+recent 1439.36 205.4 699 1772 2563 17.27 403.33 227.84 28
+cheapest 1439.36 205.4 699 1772 2563 17.27 403.33 227.84 28
+guard-add vs additive -4.575 228 4806 0
+joint vs additive -4.575 228 4806 0
+k 1 joint vs additive mean W/T/L worst 0 0 2517 0 0
+k 1 joint vs fast mean W/T/L worst -17.827 315 2202 0 0
+k 2 joint vs additive mean W/T/L worst -9.151 228 2289 0 0
+k 2 joint vs fast mean W/T/L worst -27.053 433 2084 0 0
+guard savings vs fast as % with common target restart 0/20/60/1860 s 1.8185 0.922 0.4642 0.0199
+days with guard wins / ties / losses 97 11 0
+bounded mean host-seconds, delta vs fast, wins/ties/losses vs fast, mean release, victim seconds incl reload, regret, p95 release
+youngest 1579.13 332.7 419 1640 2975 17.3 540.97 367.61 28
+fast 1246.43 0 0 5034 0 11.98 527.46 34.91 24
+additive 1226.73 -19.7 510 4374 150 12.28 489.73 15.21 24
+guard-add 1226.52 -19.91 511 4373 150 12.28 489.52 15.0 24
+joint 1223.23 -23.2 610 4272 152 12.38 480.38 11.72 24
+guard 1242.99 -3.44 43 4991 0 12.0 523.25 31.47 24
+recent 1439.36 192.93 810 1801 2423 17.27 403.33 227.84 28
+cheapest 1439.36 192.93 810 1801 2423 17.27 403.33 227.84 28
+guard-add vs additive -0.209 6 5028 0
+joint vs additive -3.497 191 4788 55
+k 1 joint vs additive mean W/T/L worst 0 0 2517 0 0
+k 1 joint vs fast mean W/T/L worst -20.103 250 2205 62 331
+k 2 joint vs additive mean W/T/L worst -6.993 191 2271 55 340
+k 2 joint vs fast mean W/T/L worst -26.294 360 2067 90 351
+guard savings vs fast as % with common target restart 0/20/60/1860 s 0.2762 0.1407 0.071 0.0031
+days with guard wins / ties / losses 33 75 0
+common mean host-seconds, delta vs fast, wins/ties/losses vs fast, mean release, victim seconds incl reload, regret, p95 release
+youngest 1577.14 333.2 322 1634 3078 17.27 540.97 355.94 27
+fast 1243.94 0 0 5034 0 11.94 527.46 22.73 23
+additive 1225.92 -18.02 617 4373 44 12.27 489.73 4.71 24
+guard-add 1225.75 -18.19 618 4372 44 12.27 489.52 4.54 24
+joint 1221.21 -22.73 763 4271 0 12.35 480.38 0 24
+guard 1240.43 -3.51 43 4991 0 11.95 523.25 19.22 23
+recent 1437.4 193.46 718 1796 2520 17.23 403.33 216.2 28
+cheapest 1437.4 193.46 718 1796 2520 17.23 403.33 216.2 28
+guard-add vs additive -0.173 6 5028 0
+joint vs additive -4.712 246 4788 0
+k 1 joint vs additive mean W/T/L worst 0 0 2517 0 0
+k 1 joint vs fast mean W/T/L worst -18.482 312 2205 0 0
+k 2 joint vs additive mean W/T/L worst -9.425 246 2271 0 0
+k 2 joint vs fast mean W/T/L worst -26.985 451 2066 0 0
+guard savings vs fast as % with common target restart 0/20/60/1860 s 0.2825 0.1438 0.0725 0.0031
+days with guard wins / ties / losses 33 75 0
+blind mean host-seconds, delta vs fast, wins/ties/losses vs fast, mean release, victim seconds incl reload, regret, p95 release
+youngest 1579.13 139.77 1042 1620 2372 17.3 540.97 367.61 28
+fast 1439.36 0 0 5034 0 17.27 403.33 227.84 28
+additive 1439.36 0 0 5034 0 17.27 403.33 227.84 28
+guard-add 1439.36 0 0 5034 0 17.27 403.33 227.84 28
+joint 1439.36 0 0 5034 0 17.27 403.33 227.84 28
+guard 1439.36 0 0 5034 0 17.27 403.33 227.84 28
+recent 1439.36 0 0 5034 0 17.27 403.33 227.84 28
+cheapest 1439.36 0 0 5034 0 17.27 403.33 227.84 28
+guard-add vs additive 0 0 5034 0
+joint vs additive 0 0 5034 0
+k 1 joint vs additive mean W/T/L worst 0 0 2517 0 0
+k 1 joint vs fast mean W/T/L worst 0 0 2517 0 0
+k 2 joint vs additive mean W/T/L worst 0 0 2517 0 0
+k 2 joint vs fast mean W/T/L worst 0 0 2517 0 0
+guard savings vs fast as % with common target restart 0/20/60/1860 s 0.0 0.0 0.0 0.0
+days with guard wins / ties / losses 0 108 0
+broken mean host-seconds, delta vs fast, wins/ties/losses vs fast, mean release, victim seconds incl reload, regret, p95 release
+youngest 1591.3 7.68 1648 1645 1741 17.51 540.97 405.62 29
+fast 1583.62 0 0 5034 0 17.6 527.46 397.93 30
+additive 1547.48 -36.14 459 4373 202 17.63 489.73 361.8 30
+guard-add 1547.64 -35.98 459 4372 203 17.64 489.52 361.96 30
+joint 1539.16 -44.46 556 4272 206 17.65 480.38 353.47 30
+guard 1579.72 -3.9 36 4991 7 17.61 523.25 394.04 30
+recent 1467.71 -115.9 2111 1812 1111 17.74 403.33 282.03 30
+cheapest 1467.71 -115.9 2111 1812 1111 17.74 403.33 282.03 30
+guard-add vs additive 0.16 3 5028 3
+joint vs additive -8.324 176 4788 70
+k 1 joint vs additive mean W/T/L worst 0 0 2517 0 0
+k 1 joint vs fast mean W/T/L worst -33.262 201 2205 111 1398
+k 2 joint vs additive mean W/T/L worst -16.648 176 2271 70 1364
+k 2 joint vs fast mean W/T/L worst -55.662 355 2067 95 1216
+guard savings vs fast as % with common target restart 0/20/60/1860 s 0.246 0.1399 0.0751 0.0034
+days with guard wins / ties / losses 27 75 6
+short mean host-seconds, delta vs fast, wins/ties/losses vs fast, mean release, victim seconds incl reload, regret, p95 release
+youngest 1220.44 325.47 271 1633 3130 17.3 182.28 338.98 28
+fast 894.97 0 0 5034 0 11.98 176.38 13.51 24
+additive 894.2 -0.77 59 4934 41 11.97 175.76 12.74 24
+guard-add 894.2 -0.77 59 4934 41 11.97 175.76 12.74 24
+joint 895.03 0.06 46 4957 31 12.0 175.1 13.56 24
+guard 894.97 0 0 5034 0 11.98 176.38 13.51 24
+recent 1181.74 286.77 328 1865 2841 17.24 147.63 300.27 28
+cheapest 1181.74 286.77 328 1865 2841 17.24 147.63 300.27 28
+guard-add vs additive 0 0 5034 0
+joint vs additive 0.827 35 4961 38
+k 1 joint vs additive mean W/T/L worst 0 0 2517 0 0
+k 1 joint vs fast mean W/T/L worst -0.284 14 2496 7 358
+k 2 joint vs additive mean W/T/L worst 1.654 35 2444 38 317
+k 2 joint vs fast mean W/T/L worst 0.4 32 2461 24 317
+guard savings vs fast as % with common target restart 0/20/60/1860 s 0.0 0.0 0.0 0.0
+days with guard wins / ties / losses 0 108 0
+long mean host-seconds, delta vs fast, wins/ties/losses vs fast, mean release, victim seconds incl reload, regret, p95 release
+youngest 2563.04 337.82 889 1642 2503 17.3 1524.88 543.82 28
+fast 2225.22 0 0 5034 0 11.98 1506.59 206.0 24
+additive 2040.72 -184.5 1642 3246 146 13.95 1203.94 21.49 26
+guard-add 2031.91 -193.32 1687 3222 125 13.98 1192.82 12.68 26
+joint 2026.88 -198.34 1793 3101 140 14.15 1178.02 7.66 26
+guard 2054.78 -170.44 1161 3873 0 13.11 1268.18 35.56 25
+recent 2138.69 -86.53 1884 1803 1347 17.29 1101.46 119.47 28
+cheapest 2138.69 -86.53 1884 1803 1347 17.29 1101.46 119.47 28
+guard-add vs additive -8.813 121 4913 0
+joint vs additive -13.834 284 4705 45
+k 1 joint vs additive mean W/T/L worst 0 0 2517 0 0
+k 1 joint vs fast mean W/T/L worst -176.752 815 1626 76 306
+k 2 joint vs additive mean W/T/L worst -27.669 284 2188 45 340
+k 2 joint vs fast mean W/T/L worst -219.926 978 1475 64 340
+guard savings vs fast as % with common target restart 0/20/60/1860 s 7.6595 4.976 2.9259 0.1497
+days with guard wins / ties / losses 107 1 0
+small mean host-seconds, delta vs fast, wins/ties/losses vs fast, mean release, victim seconds incl reload, regret, p95 release
+youngest 679.39 56.07 1119 1644 2271 17.3 540.97 147.66 28
+fast 623.32 0 0 5034 0 11.98 527.46 91.59 24
+additive 533.54 -89.78 2335 2623 76 15.28 411.32 1.81 27
+guard-add 532.62 -90.7 2366 2606 62 15.31 410.17 0.89 27
+joint 532.29 -91.03 2430 2528 76 15.42 408.96 0.56 27
+guard 534.55 -88.77 2054 2980 0 14.79 416.24 2.82 27
+recent 541.47 -81.85 2471 1804 759 17.27 403.33 9.74 28
+cheapest 541.47 -81.85 2471 1804 759 17.27 403.33 9.74 28
+guard-add vs additive -0.919 88 4946 0
+joint vs additive -1.25 179 4829 26
+k 1 joint vs additive mean W/T/L worst 0.032 0 2514 3 40
+k 1 joint vs fast mean W/T/L worst -87.291 1174 1302 41 39
+k 2 joint vs additive mean W/T/L worst -2.531 179 2315 23 37
+k 2 joint vs fast mean W/T/L worst -94.764 1256 1226 35 38
+guard savings vs fast as % with common target restart 0/20/60/1860 s 14.2414 11.3325 8.0457 0.5726
+days with guard wins / ties / losses 108 0 0
+equal mean host-seconds, delta vs fast, wins/ties/losses vs fast, mean release, victim seconds incl reload, regret, p95 release
+youngest 1440.97 137.64 0 1620 3414 15 540.97 137.64 15
+fast 1303.33 0 0 5034 0 15 403.33 0 15
+additive 1303.33 0 0 5034 0 15 403.33 0 15
+guard-add 1303.33 0 0 5034 0 15 403.33 0 15
+joint 1303.33 0 0 5034 0 15 403.33 0 15
+guard 1303.33 0 0 5034 0 15 403.33 0 15
+recent 1303.33 0 0 5034 0 15 403.33 0 15
+cheapest 1303.33 0 0 5034 0 15 403.33 0 15
+guard-add vs additive 0 0 5034 0
+joint vs additive 0 0 5034 0
+k 1 joint vs additive mean W/T/L worst 0 0 2517 0 0
+k 1 joint vs fast mean W/T/L worst 0 0 2517 0 0
+k 2 joint vs additive mean W/T/L worst 0 0 2517 0 0
+k 2 joint vs fast mean W/T/L worst 0 0 2517 0 0
+guard savings vs fast as % with common target restart 0/20/60/1860 s 0.0 0.0 0.0 0.0
+days with guard wins / ties / losses 0 108 0
+stale mean host-seconds, delta vs fast, wins/ties/losses vs fast, mean release, victim seconds incl reload, regret, p95 release
+youngest 1871.74 327.81 850 1638 2546 17.3 833.58 481.42 28
+fast 1543.93 0 0 5034 0 11.98 824.95 153.6 24
+additive 1526.37 -17.56 374 4372 288 12.28 789.38 136.05 24
+guard-add 1525.92 -18.0 374 4371 289 12.28 788.93 135.6 24
+joint 1523.83 -20.1 442 4271 321 12.38 780.98 133.5 24
+guard 1539.29 -4.63 36 4991 7 12.0 819.56 148.97 24
+recent 1730.9 186.97 1120 1802 2112 17.27 694.87 340.57 28
+cheapest 1730.9 186.97 1120 1802 2112 17.27 694.87 340.57 28
+safe-add 1526.37 -17.56 374 4372 288 12.28 789.38 136.05 24
+safe-add changes 0
+guard-add vs additive -0.448 4 5028 2
+joint vs additive -2.543 143 4786 105
+k 1 joint vs additive mean W/T/L worst 0 0 2517 0 0
+k 1 joint vs fast mean W/T/L worst -15.336 173 2205 139 931
+k 2 joint vs additive mean W/T/L worst -5.086 143 2269 105 940
+k 2 joint vs fast mean W/T/L worst -24.863 269 2066 182 951
+guard savings vs fast as % with common target restart 0/20/60/1860 s 0.3001 0.1689 0.0901 0.0041
+days with guard wins / ties / losses 29 75 4
+mixed mean host-seconds, delta vs fast, wins/ties/losses vs fast, mean release, victim seconds incl reload, regret, p95 release
+youngest 1619.09 334.62 428 1627 2979 17.3 580.93 373.76 28
+fast 1284.47 0 0 5034 0 11.98 565.71 39.14 24
+additive 1261.94 -22.53 560 4296 178 12.35 520.82 16.6 24
+guard-add 1261.36 -23.11 565 4294 175 12.35 520.23 16.03 24
+joint 1257.57 -26.9 675 4178 181 12.45 510.46 12.23 25
+guard 1279.07 -5.4 60 4974 0 11.99 559.42 33.74 24
+recent 1479.01 194.54 848 1757 2429 17.27 442.98 233.68 28
+cheapest 1458.75 174.28 888 1843 2303 17.16 429.02 213.42 28
+guard-add vs additive -0.574 16 5018 0
+joint vs additive -4.37 200 4779 55
+k 1 joint vs additive mean W/T/L worst -0.119 1 2516 0 0
+k 1 joint vs fast mean W/T/L worst -22.012 271 2161 85 311
+k 2 joint vs additive mean W/T/L worst -8.621 199 2263 55 293
+k 2 joint vs fast mean W/T/L worst -31.793 404 2017 96 351
+guard savings vs fast as % with common target restart 0/20/60/1860 s 0.4204 0.2173 0.1105 0.0048
+days with guard wins / ties / losses 44 64 0
+Choice-sensitive checkpoint experiment. Mean cost, wins/ties/losses against finish-first.
+shared16 finish 2446.43 0 5034 0
+shared16 joint 2423.23 610 4272 152
+shared16 guard 2442.99 43 4991 0
+shared16 ignore 2423.23 610 4272 152
+shared56 finish 2754.45 0 5034 0
+shared56 joint 2748.0 169 4822 43
+shared56 guard 2753.39 12 5022 0
+shared56 ignore 3668.74 102 2424 2508
+bad-hint finish 5034.45 0 5034 0
+bad-hint joint 5028.0 169 4822 43
+bad-hint guard 5033.39 12 5022 0
+bad-hint ignore 4823.23 2383 2430 221
+no-local finish 4846.43 0 5034 0
+no-local joint 4823.23 610 4272 152
+no-local guard 4842.99 43 4991 0
+no-local ignore 4823.23 610 4272 152
+16 ETA redraws; W/L runs and min/mean/max savings (%) against each baseline
+120 joint additive 0 16 -0.0799 -0.0494 -0.0236
+120 guard-add additive 0 0 0.0 0.0 0.0
+120 guard fast 0 0 0.0 0.0 0.0
+600 joint additive 16 0 0.2332 0.307 0.3995
+600 guard-add additive 16 0 0.0193 0.043 0.0807
+600 guard fast 16 0 0.1826 0.2798 0.3832
+1800 joint additive 16 0 0.5293 0.6097 0.693
+1800 guard-add additive 16 0 0.3063 0.3935 0.4615
+1800 guard fast 16 0 7.1702 7.5377 7.9296
+ae1f2a58cdad7438ff62d4fce115ec5e9e982aad5331ca142356c481516e25d3 adjacent.csv
+d26381ce4b4d2c9ebc914435b2a44eeed9c02bd7a05d597ef94cd0d08c77ad58 ages.csv
+1ae6a843a7c70f49adef6ccf5e317f8554817f6d21593760291b5485e6851bb9 drift.csv
+eb80bb625c9f119440197443c37cb382a5bd1f3723ef6e846a971903f58ed636 locality.csv
+6fff489acc2cade14b668e300a5a03b5155a46c08b996f7dd4e99af5bbde9a9e reclaim.csv
+30abbee0fb12f4c287c5428515d7a9dd0dd16dac8967dd29c30a0b950bae28a7 sweep.csv
