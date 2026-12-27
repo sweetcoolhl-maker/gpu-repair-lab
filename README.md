@@ -1,5 +1,24 @@
 # GPU Repair Lab
 
+## Follow-up · Is preserving card identity worth it?
+
+**Recommendation after testing stronger baselines: use device identity for validation. Start with legal host affinity for placement.** The earlier 0.55% was a FIFO remainder relative to a waiting subset. It does not measure the value of retaining card assignments.
+
+* On 1,310 OpenB cases with pending work (2,432 including empty cells), historical card replay with whole-host fallback achieved **0 wins, 1,309 ties, 1 loss** on final GPU demand vs host affinity with best-fit decreasing. We varied replacement, competing allocations and quarantine. Cases reuse seeds and are correlated.
+* In the Microsoft Philly log, 709 of 4,060 filtered multi-host retry pairs had another job recorded on an old slot when the next attempt began. These are ordinal conflicts, with no failure cause or UUID. Actual retries had already obtained an allocation.
+* In a separate 60-node **simulation**, joint victim selection accounts for parallel release and checkpoint rollback. Against a simple cost score, mean savings across 16 release redraws were **−0.049%, +0.307% and +0.610%** at 2, 10 and 30 minute checkpoint periods. No claim of production speedup. A conservative switch avoids modeled regressions only with valid bounds and accurate progress.
+
+[中文结论、反例与生产依据](DECISION.md) · [Methods and limits](METHODS.md) · [Follow-up results](FOLLOWUP_RESULTS.txt) · [Protocol](FOLLOWUP.md)
+
+```sh
+python3 followup.py --only quick  # offline, standard library, 2,517 hourly age triples
+python3 followup.py               # full replay including ~1 GiB Philly archive and OpenB
+```
+
+The quick run checks the reclaim model only. The original study and its reproduction instructions follow.
+
+## Original study · Why can recovery leave a deficit?
+
 **All failed hosts came back. Why are some GPU requests still pending?**
 
 A reproducible placement study using Alibaba OpenB and two original HKUST simulator scorers. [中文研究报告与上游证据](RESEARCH.md) · [Protocol and amendments](PROTOCOL.md) · [Computed tables](RESULTS.txt)
@@ -29,7 +48,7 @@ Independent validation on 32 new seeds, each replayed with two return orders. Ei
 Backlog is the mean remaining fraction after waves 1–8, relative to pending work at wave 0, then averaged across cases. GPU uses milli-GPU and Pod uses counts. A nonzero final case can be small. [All rows](validation.csv) include absolute final milli-GPU. Planner timings cover all eight waves on one Apple M4, Go 1.27.5, GOMAXPROCS=1, with two reversed repetitions. They exclude metadata collection and restart I/O.
 
 * **Guarantee.** Each returning host's pending owners form a subset of its original feasible assignment. Restore this subset before filling spare capacity. By induction no owner remains past its home wave. This requires identical empty returns, stable card identity, unchanged demands, local constraints, no competing admissions, and atomic plans. It says nothing about training progress or gang readiness.
-* **Trade-off.** Against reserve + FIFO, constrained then large cuts GPU backlog by 0.137 percentage points on first fit (paired seed bootstrap 95% interval −0.204 to −0.075), at a cost of 0.437 points of Pod backlog. On tight pack the GPU gain is 0.344 points, entirely matched by sorting on size alone. Prefer reserve + FIFO when final feasibility matters and per-Pod delay matters more than this small GPU gain.
+* **Trade-off.** Against reserve + FIFO, constrained then large cuts GPU backlog by 0.137 percentage points on first fit (paired seed bootstrap 95% interval −0.204 to −0.075), at a cost of 0.437 points of Pod backlog. On tight pack the GPU gain is 0.344 points, entirely matched by sorting on size alone. This comparison only ranks backfill rules conditional on reservation. See the follow-up above for the comparison against host affinity.
 * **Challenge the explanation.** Simple host affinity also cleared every tested first-fit case in the 24-seed exploratory run. Trace evidence alone does not establish a need for card records. The two-card example establishes a worst-case distinction. Matching the intersection of jobs accepted by both layouts eliminated all first-fit waiting work. The layout comparison is confounded by admission. Do not interpret 37/64 as a causal effect of first fit.
 
 ## Two other hypotheses
@@ -51,7 +70,7 @@ python3 analysis.py
 python3 reproduce.py
 ```
 
-The first reads the seven committed CSVs offline. The second downloads four SHA-256 pinned inputs, runs five upstream tests **before** adding the three Go test files to a disposable plugin checkout, runs property and counterexample tests, rebuilds all panels and compares every field except elapsed nanoseconds. Go uses the vendored dependencies. Allow several minutes for a cold build. Outputs stay in the printed directory under .lab. Pass a directory containing the four files named in [reproduce.py](reproduce.py) as its first argument for offline replay with a local Go toolchain. A changed archive hash stops the run.
+The first reads the seven original CSVs offline. The second downloads four SHA-256 pinned inputs, runs five upstream tests **before** adding the three Go test files to a disposable plugin checkout, runs property and counterexample tests, rebuilds all panels and compares every field except elapsed nanoseconds. Go uses the vendored dependencies. Allow several minutes for a cold build. Outputs stay in the printed directory under .lab. Pass a directory containing the four files named in [reproduce.py](reproduce.py) as its first argument for offline replay with a local Go toolchain. A changed archive hash stops the run.
 
 [Study harness](repair_test.go) · [Differential checks](oracle_test.go) · [Return policies](challenge_test.go) · [Paired analysis](analysis.py)
 
