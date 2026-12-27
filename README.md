@@ -1,0 +1,60 @@
+# GPU Repair Lab
+
+**All failed hosts came back. Why are some GPU requests still pending?**
+
+A reproducible placement study using Alibaba OpenB and two original HKUST simulator scorers. [中文研究报告与上游证据](RESEARCH.md) · [Protocol and amendments](PROTOCOL.md) · [Computed tables](RESULTS.txt)
+
+Take two cards with 1,000 units each. Before failure each held 400 + 600. Restart 400, 400, 600, 600 on their original **host** with tight packing and the last 600 no longer fits. Preserving the original **card assignments** is sufficient. [Executable counterexample](challenge_test.go#L172-L192).
+
+This project tests how often that broader problem of irreversible repacking appears in controlled replays, what information prevents it, and what the guarantee costs. A trace replay cannot estimate fleet incident rates.
+
+## The result that changed the design
+
+First try FIFO packing on survivors. As hosts return empty, restore still-waiting owners of this wave to their old cards, then backfill other requests. Call this **reserve and backfill**. It needs an ownership record and a clean host generation. It needs no forecast of which host comes back next.
+
+Independent validation on 32 new seeds, each replayed with two return orders. Eight waves, 90% offered GPU demand, 10% node outage, gpuspec33. Each row within a layout sees the same survivors and pending set. Lower is better in all four columns.
+
+| Prelayout / return rule | Cases still pending after full return | GPU backlog | Pod backlog | Median planner µs |
+|---|---:|---:|---:|---:|
+| First fit / FIFO | 37/64 | 29.153% | 29.904% | 246 |
+| First fit / constrained then large | 59/64 | 28.641% | 34.939% | 328 |
+| First fit / reserve + FIFO | 0/64 | 29.008% | 29.605% | 192 |
+| First fit / reserve + large | 0/64 | 28.914% | 30.105% | 238 |
+| First fit / reserve + constrained then large | 0/64 | 28.871% | 30.041% | 247 |
+| Tight pack / FIFO | 0/64 | 14.545% | 12.511% | 42 |
+| Tight pack / reserve + FIFO | 0/64 | 14.843% | 12.332% | 36 |
+| Tight pack / reserve + large | 0/64 | 14.498% | 13.142% | 42 |
+| Tight pack / reserve + constrained then large | 0/64 | 14.498% | 13.142% | 43 |
+
+Backlog is the mean remaining fraction after waves 1–8, relative to pending work at wave 0, then averaged across cases. GPU uses milli-GPU and Pod uses counts. A nonzero final case can be small. [All rows](validation.csv) include absolute final milli-GPU. Planner timings cover all eight waves on one Apple M4, Go 1.27.5, GOMAXPROCS=1, with two reversed repetitions. They exclude metadata collection and restart I/O.
+
+* **Guarantee.** Each returning host's pending owners form a subset of its original feasible assignment. Restore this subset before filling spare capacity. By induction no owner remains past its home wave. This requires identical empty returns, stable card identity, unchanged demands, local constraints, no competing admissions, and atomic plans. It says nothing about training progress or gang readiness.
+* **Trade-off.** Against reserve + FIFO, constrained then large cuts GPU backlog by 0.137 percentage points on first fit (paired seed bootstrap 95% interval −0.204 to −0.075), at a cost of 0.437 points of Pod backlog. On tight pack the GPU gain is 0.344 points, entirely matched by sorting on size alone. Prefer reserve + FIFO when final feasibility matters and per-Pod delay matters more than this small GPU gain.
+* **Challenge the explanation.** Simple host affinity also cleared every tested first-fit case in the 24-seed exploratory run. Trace evidence alone does not establish a need for card records. The two-card example establishes a worst-case distinction. Matching the intersection of jobs accepted by both layouts eliminated all first-fit waiting work. The layout comparison is confounded by admission. Do not interpret 37/64 as a causal effect of first fit.
+
+## Two other hypotheses
+
+| Test | Result on the original tight-pack panel | Decision |
+|---|---|---|
+| Protect the last feasible host of later jobs | 6 wins, 138 ties against packing on recovered GPU. Mean −0.449 points vs constrained-first large-first. | Reject as a default. Counting endangered jobs ignores their size. |
+| Skip requests dominated by an easier failed shape | Identical placements, median paired planning time −8.72% vs exact negative cache. Slower in 17/144 cases. | Consider only with many failures. |
+| Recheck only newly returned hosts after exhaustive failure | Identical placements to full FIFO rescan, median paired wave planning time −94.85% in 120 active cases. | Use only under monotone depletion between return events. Compare with indexed schedulers before claiming operational gains. |
+
+All are simulator measurements. The first panel itself had **zero** final FIFO deficits. Two cases in a separate first-fit sensitivity panel motivated the subsequent stress tests. The later results are conditional on that choice.
+
+## Reproduce
+
+From the repository root on a Unix host with Python 3.9+, Go (tested 1.27.5), curl and tar, run
+
+```sh
+python3 analysis.py
+python3 reproduce.py
+```
+
+The first reads the seven committed CSVs offline. The second downloads four SHA-256 pinned inputs, runs five upstream tests **before** adding the three Go test files to a disposable plugin checkout, runs property and counterexample tests, rebuilds all panels and compares every field except elapsed nanoseconds. Go uses the vendored dependencies. Allow several minutes for a cold build. Outputs stay in the printed directory under .lab. Pass a directory containing the four files named in [reproduce.py](reproduce.py) as its first argument for offline replay with a local Go toolchain. A changed archive hash stops the run.
+
+[Study harness](repair_test.go) · [Differential checks](oracle_test.go) · [Return policies](challenge_test.go) · [Paired analysis](analysis.py)
+
+* [OpenB v2023](https://github.com/alibaba/clusterdata/tree/3858992ca41bf92082e6d6522ddf0bebd14e838b/cluster-trace-gpu-v2023) supplies resource shapes. Both variants share a base. Synthetic failures, ordering and return waves are ours.
+* Weng et al., [Beware of Fragmentation](https://www.usenix.org/conference/atc23/presentation/weng), USENIX ATC 2023. We call the original [FGD scoring code](https://github.com/hkust-adsl/kubernetes-scheduler-simulator/blob/8f3d6417353c5083c6d56617f255fadd8dc306bc/pkg/simulator/plugin/fgd_score.go#L62-L86) and BestFit function in the static recovery panel. The return experiment is a new benchmark with its own filters and tie breaks. No endorsement by the authors, reproduction of their end-to-end results, Kubernetes deployment or GPU execution is implied.
+* Original study code is [Apache-2.0](LICENSE). Upstream code and trace inputs remain under their own terms and are downloaded separately.
