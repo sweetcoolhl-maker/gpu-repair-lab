@@ -1,0 +1,195 @@
+Verified 192 paired cases, 4,992 initial plans and 3,072 wave runs.
+
+ main 144
+mean case GPU%, pods%, constrained pod% where present, median ms
+first 74.414 75.412 30.82 2.787
+pack 74.393 75.406 30.82 3.781
+best 74.393 75.405 30.826 13.289
+fgd 74.467 75.488 30.832 10.228
+large 74.836 71.897 30.909 3.739
+scarce 74.36 73.913 30.891 4.931
+typed 74.844 71.913 30.957 3.858
+watch 74.394 75.402 30.82 4.899
+eager 74.394 75.402 30.82 5.479
+large-watch 74.836 71.898 30.909 4.801
+active 74.393 75.406 30.82 3.223
+exact 74.393 75.406 30.82 2.588
+frontier 74.393 75.406 30.82 2.359
+watch gain in pp (positive helps)
+pack median +0.000 mean +0.002 [+0.000,+0.003] +/=/− 6/138/0
+large median +0.000 mean -0.442 [-0.496,-0.385] +/=/− 10/86/48
+scarce median +0.000 mean +0.034 [-0.105,+0.222] +/=/− 14/89/41
+typed median +0.000 mean -0.449 [-0.501,-0.396] +/=/− 10/86/48
+fgd median +0.000 mean -0.072 [-0.099,-0.042] +/=/− 15/89/40
+time change % (negative helps)
+watch eager median -7.980 mean -7.320 [-9.136,-5.346] +/=/− 11/0/133
+frontier exact median -8.716 mean -8.579 [-10.252,-7.048] +/=/− 17/0/127
+frontier active median -18.177 mean -25.427 [-26.418,-24.509] +/=/− 14/0/130
+extra probes watch:eager median -18.784 mean -19.052 [-19.664,-18.462] +/=/− 0/0/144
+default 90 quarter frontier:exact median -15.854 mean -13.110 [-17.381,-7.936] +/=/− 1/0/11
+medians packed%, pack%, viable%, upper%, active/exact/frontier ms 90.01 14.62 100.0 28.75 5.092 1.244 1.077
+default 75 tenth frontier:exact median -1.849 mean -1.675 [-4.847,+1.558] +/=/− 2/0/10
+medians packed%, pack%, viable%, upper%, active/exact/frontier ms 75.01 100.0 100.0 100.0 2.404 2.388 2.344
+gpuspec33 90 quarter frontier:exact median -6.757 mean -8.098 [-13.506,-4.058] +/=/− 1/0/11
+medians packed%, pack%, viable%, upper%, active/exact/frontier ms 72.92 87.54 88.97 88.97 5.331 4.904 4.604
+gpuspec33 75 tenth frontier:exact median -7.527 mean -6.532 [-9.699,-3.277] +/=/− 2/0/10
+medians packed%, pack%, viable%, upper%, active/exact/frontier ms 62.15 86.89 86.89 86.89 2.884 2.627 2.497
+waves with work 120 nonempty at end 0
+full median ms 2.2028 mean shortfall waves 2.1041
+delta median ms 0.1267 mean shortfall waves 2.1041
+active median ms 0.1174 mean shortfall waves 2.1041
+exact median ms 0.1343 mean shortfall waves 2.1041
+frontier median ms 0.1141 mean shortfall waves 2.1041
+home median ms 0.0409 mean shortfall waves 4.5107
+hybrid median ms 0.1136 mean shortfall waves 2.114
+stale median ms 0.0201 mean shortfall waves 9.0
+delta full median -94.848 mean -93.163 [-93.513,-92.780] +/=/− 0/0/120
+frontier exact median -5.425 mean +6.166 [-5.814,+17.596] +/=/− 52/0/68
+hybrid delta median -14.994 mean -1.161 [-9.497,+8.181] +/=/− 44/0/76
+hybrid minus delta, normalized backlog median +0.002 mean +0.010 [-0.002,+0.022] +/=/− 71/2/47
+worst-guard ('default', 101, 75, 'tenth') 0.0 [0, 0, 0, 0, 0, 0, 0, 0, 0] [0, 0, 0, 0, 0, 0, 0, 0, 0]
+largest-residue ('default', 101, 75, 'tenth') 0 [0, 0, 0, 0, 0, 0, 0, 0, 0] [0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+ alternate 48
+mean case GPU%, pods%, constrained pod% where present, median ms
+first 54.194 55.213 23.135 3.707
+pack 53.748 54.715 16.338 4.006
+best 53.731 54.677 16.829 8.617
+fgd 54.213 55.256 18.931 9.158
+large 54.547 49.67 17.61 4.041
+scarce 53.28 50.892 26.868 5.313
+typed 55.009 50.001 25.777 4.194
+watch 53.834 54.808 17.33 5.374
+eager 53.834 54.808 17.33 6.071
+large-watch 54.613 49.728 18.453 5.081
+active 53.748 54.715 16.338 3.552
+exact 53.748 54.715 16.338 2.157
+frontier 53.748 54.715 16.338 1.884
+watch gain in pp (positive helps)
+pack median +0.000 mean +0.087 [+0.048,+0.140] +/=/− 12/30/6
+large median -0.557 mean -0.713 [-0.777,-0.651] +/=/− 6/13/29
+scarce median +0.000 mean +0.555 [+0.270,+0.807] +/=/− 23/15/10
+typed median -0.837 mean -1.175 [-1.202,-1.143] +/=/− 3/13/32
+fgd median -0.025 mean -0.378 [-0.486,-0.306] +/=/− 10/14/24
+time change % (negative helps)
+watch eager median -7.095 mean -5.759 [-7.706,-3.637] +/=/− 5/0/43
+frontier exact median -8.387 mean -16.402 [-17.430,-15.140] +/=/− 7/0/41
+frontier active median -30.711 mean -42.188 [-42.962,-41.197] +/=/− 5/0/43
+extra probes watch:eager median -13.343 mean -15.533 [-16.559,-14.507] +/=/− 0/0/48
+default 90 quarter frontier:exact median -21.782 mean -27.188 [-44.422,-15.359] +/=/− 0/0/4
+medians packed%, pack%, viable%, upper%, active/exact/frontier ms 90.01 15.21 100.0 33.12 5.394 1.385 1.082
+default 75 tenth frontier:exact median -0.935 mean +0.893 [-3.624,+6.648] +/=/− 2/0/2
+medians packed%, pack%, viable%, upper%, active/exact/frontier ms 75.01 100.0 100.0 100.0 2.528 2.576 2.556
+gpuspec33 90 quarter frontier:exact median -27.867 mean -27.311 [-33.219,-20.848] +/=/− 0/0/4
+medians packed%, pack%, viable%, upper%, active/exact/frontier ms 87.51 20.89 81.4 38.62 5.881 2.325 1.707
+gpuspec33 75 tenth frontier:exact median -7.441 mean -9.345 [-13.866,-6.175] +/=/− 0/0/4
+medians packed%, pack%, viable%, upper%, active/exact/frontier ms 74.95 79.74 100.0 89.81 3.462 2.863 2.564
+waves with work 40 nonempty at end 2
+full median ms 8.3233 mean shortfall waves 3.3388
+delta median ms 0.266 mean shortfall waves 3.3388
+active median ms 0.2655 mean shortfall waves 3.3388
+exact median ms 0.2382 mean shortfall waves 3.3388
+frontier median ms 0.1981 mean shortfall waves 3.3388
+home median ms 0.0473 mean shortfall waves 4.5428
+hybrid median ms 0.2174 mean shortfall waves 3.3392
+stale median ms 0.0181 mean shortfall waves 9.0
+delta full median -95.364 mean -94.910 [-95.129,-94.692] +/=/− 0/0/40
+frontier exact median -16.359 mean -5.396 [-9.661,-1.132] +/=/− 16/0/24
+hybrid delta median -23.512 mean -19.517 [-27.255,-11.480] +/=/− 8/0/32
+hybrid minus delta, normalized backlog median +0.001 mean +0.000 [-0.008,+0.010] +/=/− 23/1/16
+worst-guard ('gpuspec33', 203, 75, 'quarter') -0.39576351181662517 [277530, 231430, 182610, 142400, 102300, 59680, 41410, 18920, 0] [277530, 229940, 181000, 138900, 97530, 58600, 40360, 17780, 0]
+largest-residue ('gpuspec33', 204, 90, 'tenth') -3430 [144430, 118300, 102810, 87150, 68540, 45700, 24620, 11840, 3430] [144430, 119040, 104740, 87250, 68320, 45030, 22860, 9520, 0]
+
+ challenge active only: policy, seeds with residue, sum final milli, mean final/initial %, mean post-wave shortfall %, median us, fallback waves
+pack 1 active 24
+fifo 0 0 0.0 0.0 169.76 0
+typed 0 0 0.0 0.0 169.76 0
+affinity 0 0 0.0 0.0 3.38 0
+home 0 0 0.0 0.0 3.27 0
+hybrid 0 0 0.0 0.0 3.03 0
+retry 0 0 0.0 0.0 168.68 0
+pack 8 active 24
+fifo 0 0 0.0 14.182 45.84 0
+typed 0 0 0.0 13.4776 61.62 0
+affinity 0 0 0.0 14.0739 49.77 0
+home 0 0 0.0 44.0807 18.93 0
+hybrid 0 0 0.0 14.0726 47.06 0
+retry 0 0 0.0 13.9722 67.53 41
+pack 32 active 24
+fifo 0 0 0.0 18.7152 38.21 0
+typed 0 0 0.0 17.9168 51.16 0
+affinity 0 0 0.0 18.5273 38.08 0
+home 0 0 0.0 48.6872 15.69 0
+hybrid 0 0 0.0 18.5273 36.74 0
+retry 0 0 0.0 18.5273 43.76 87
+first 1 active 0
+first 8 active 0
+first 32 active 0
+
+ independent active only: policy, seeds with residue, sum final milli, mean final/initial %, mean post-wave shortfall %, median us, fallback waves
+pack 1 active 24
+fifo 0 0 0.0 0.0 173.22 0
+typed 0 0 0.0 0.0 179.78 0
+affinity 0 0 0.0 0.0 4.53 0
+home 0 0 0.0 0.0 4.5 0
+hybrid 0 0 0.0 0.0 4.4 0
+retry 0 0 0.0 0.0 169.55 0
+pack 8 active 24
+fifo 0 0 0.0 14.182 39.51 0
+typed 0 0 0.0 13.4776 57.59 0
+affinity 0 0 0.0 14.0739 38.09 0
+home 0 0 0.0 44.0807 14.38 0
+hybrid 0 0 0.0 14.0726 37.06 0
+retry 0 0 0.0 13.9722 58.29 41
+pack 32 active 24
+fifo 0 0 0.0 18.7152 40.33 0
+typed 0 0 0.0 17.9168 53.36 0
+affinity 0 0 0.0 18.5273 40.57 0
+home 0 0 0.0 48.6872 19.61 0
+hybrid 0 0 0.0 18.5273 43.3 0
+retry 0 0 0.0 18.5273 53.09 87
+first 1 active 24
+fifo 23 102850 2.2497 2.2497 492.48 0
+typed 24 105240 2.4393 2.4393 523.57 0
+affinity 0 0 0.0 0.0 7.82 0
+home 0 0 0.0 0.0 8.64 0
+hybrid 0 0 0.0 0.0 9.53 0
+retry 0 0 0.0 0.0 428.58 23
+first 8 active 24
+fifo 7 10290 0.2587 30.4611 234.43 0
+typed 21 47120 1.1258 30.134 295.79 0
+affinity 0 0 0.0 30.1948 179.42 0
+home 0 0 0.0 44.7762 26.27 0
+hybrid 0 0 0.0 30.1948 177.53 0
+retry 0 0 0.0 30.1948 268.0 167
+first 32 active 24
+fifo 5 7110 0.1792 35.0231 245.84 0
+typed 21 44210 1.0639 34.5188 340.45 0
+affinity 0 0 0.0 34.7845 271.44 0
+home 0 0 0.0 49.4561 57.29 0
+hybrid 0 0 0.0 34.7845 224.68 0
+retry 0 0 0.0 34.7845 362.62 619
+validation pack nonzero final cases, mean GPU and pod backlog %, median us
+fifo 0 14.5451 12.5107 42.49
+typed 0 14.1908 14.1188 48.59
+hybrid 0 14.8425 12.3316 36.19
+reserve-size 0 14.4983 13.1415 42.24
+reserve-type 0 14.4983 13.1415 42.73
+reserve-type minus hybrid gpu median -0.255 mean -0.344 [-0.439,-0.257] +/=/− 10/0/54
+reserve-type minus hybrid pods median +0.815 mean +0.810 [+0.658,+0.970] +/=/− 57/4/3
+reserve-type minus reserve-size gpu median +0.000 mean +0.000 [+0.000,+0.000] +/=/− 0/64/0
+reserve-type minus reserve-size pods median +0.000 mean +0.000 [+0.000,+0.000] +/=/− 0/64/0
+reserve-type minus fifo gpu median -0.306 mean -0.047 [-0.457,+0.408] +/=/− 19/0/45
+reserve-type minus fifo pods median +0.527 mean +0.631 [+0.314,+0.991] +/=/− 46/5/13
+validation first nonzero final cases, mean GPU and pod backlog %, median us
+fifo 37 29.153 29.9037 246.32
+typed 59 28.6408 34.9391 327.68
+hybrid 0 29.0084 29.6045 192.03
+reserve-size 0 28.9138 30.105 237.53
+reserve-type 0 28.8714 30.0414 247.46
+reserve-type minus hybrid gpu median -0.121 mean -0.137 [-0.204,-0.075] +/=/− 16/3/45
+reserve-type minus hybrid pods median +0.419 mean +0.437 [+0.323,+0.562] +/=/− 48/6/10
+reserve-type minus reserve-size gpu median +0.000 mean -0.042 [-0.087,-0.010] +/=/− 6/39/19
+reserve-type minus reserve-size pods median +0.000 mean -0.064 [-0.115,-0.023] +/=/− 4/41/19
+reserve-type minus fifo gpu median -0.252 mean -0.282 [-0.416,-0.144] +/=/− 14/0/50
+reserve-type minus fifo pods median +0.208 mean +0.138 [-0.101,+0.365] +/=/− 38/0/26
