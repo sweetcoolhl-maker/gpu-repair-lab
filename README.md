@@ -1,5 +1,13 @@
 # GPU Repair Lab
 
+## When is a historical P99 enough to lend GPUs?
+
+An eight-worker return margin matched cost-aware admission on the base replay. Extra pricing helped when a **modeled** rare stall repeatedly forced expensive restarts. A two-margin rule captured nearly all of that gain. When the stall first appeared in evaluation the extra gain disappeared.
+
+We reproduced 468 published Sublet buffer estimates. In a separate forward split, a 30-minute P99 reserve left insufficient capacity in 19 of 3,340 accepted MaaS windows and 272 of 9,319 Spot windows for eight-GPU groups. These are simulated commitments against public capacity series. They do not measure training restarts.
+
+[中文研究报告](BORROW.md) · [Protocol](BORROW_PROTOCOL.md) · [Reproduce](BORROW_METHODS.md) · [Results](lending/results/) · [Audit aligned return times](lending/observed.py)
+
 ## When can training safely take the GPUs back?
 
 **A timeout stops a local wait. A remote sleep can still finish later.** We replayed pinned verl manager, replica and server methods using two local Ray CPU actors. Waiting for sibling operations handled the ordinary exception. Cancelling the local wait and immediately reversing the transition still let an older sleep land after routing resumed. Retaining the transition was enough for this case.
