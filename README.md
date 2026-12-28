@@ -1,5 +1,18 @@
 # GPU Repair Lab
 
+## Does checkpoint cleanup need a scheduler?
+
+**Keep known recovery sources safe in the runtime first.** Two training reports describe losing an explicit source. Neither gives a production rate. We checked the removal predicate before and after Lightning's remote-path fix in 20 file cases.
+
+A fresh replay starts from **6,977 public multi-host releases**, including jobs with no subsequent start. In one 64 GiB scenario, selectively adding cluster activity to a node signal covered exactly the same 1,565 restarts and saved 1.47 GiB-hours. On a later split it used 1.07 GiB-hours more. Recorded starts are real, retention and prices are modeled. The logs do not identify old-checkpoint demand. We found no stable case for putting the scheduler on the cleanup path.
+
+[中文研究结论与论文、Issue、PR](SIGNALS.md) · [Reproduction and limits](SIGNAL_METHODS.md) · [Design and revisions](SIGNAL_PROTOCOL.md) · [Paired results](signals/paired.csv) · [Full grid](signals/policy.csv) · [Production event audit](retention_incidence.py)
+
+```sh
+python3 -m unittest test_signals
+python3 signal_study.py  # offline, needs NumPy
+```
+
 ## Is it worth keeping a checkpoint alive between preemption and restart?
 
 **Start with the original reader groups and a cheap completeness check.** In 225 of 300 calibrated model cells, jointly choosing a victim and protection tied the same runtime behind that simple selector. The largest extra saving in the grid was 0.030 equivalent training steps per decision. Risk estimation errors produced regressions.
