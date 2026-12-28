@@ -1,5 +1,11 @@
 # GPU Repair Lab
 
+## Can Snapshot tell when SGLang is safe to capture?
+
+[Decision and evidence](snapshot-gate/README.md) · [Reproduce](snapshot-gate/REPRODUCE.md) · [Review draft](snapshot-gate/REVIEW.md) · [Timing data](snapshot-gate/evidence/public-ci.json)
+
+The proposed Snapshot guide can admit a server whose checkpoint preparation is pending or failed. All three idle recipe controls passed. Checking authenticated status prevented five premature or failed-state admissions across nine deliberately chosen cases. The same seven cases reached serving readiness either way. The separate SGLang restore fix prevented one refused operation from resuming a peer. No production error rate or GPU speedup is inferred.
+
 ## SGLang checkpoint restore regression
 
 [Review the candidate](sglang-restore/README.md) · [PR draft](sglang-restore/PR_BODY.md) · [Patch](sglang-restore/restore.patch) · [Reproduce](sglang-restore/evidence/README.md)

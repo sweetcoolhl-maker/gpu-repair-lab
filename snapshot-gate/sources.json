@@ -1,0 +1,27 @@
+{
+  "snap": {
+    "repo": "ai-dynamo/snapshot",
+    "commit": "c0ab5c184d20cd37842c26a5b8424e5478bd2e30",
+    "sha256": "5d3944df8f0a7090bdbb721fdf9c7f45e011bfd6216fd79cd9ccc7aa9518ddf5"
+  },
+  "guide": {
+    "repo": "ai-dynamo/snapshot",
+    "commit": "58d2a46a0ed2e856c0059dcee4884aed5838de46",
+    "sha256": "a7e8bce722eaacc7d040839b412abc824bbb454de9b8be30f326828e489631b8"
+  },
+  "night": {
+    "repo": "sgl-project/sglang",
+    "commit": "3517ced116fac713df959bb0fc9e90fa7fc8b003",
+    "sha256": "dcdef37e1ed601507eb387b76b3d0ab48af2ed4ca4a0c5cf980a3c7aa2938137"
+  },
+  "release": {
+    "repo": "sgl-project/sglang",
+    "commit": "48602b700b00aab999a28a1925c8012bec4c604a",
+    "sha256": "421fe8d4597d64349e02cc55f383f01d2dcfd31569348fac2284910dfd6e3f25"
+  },
+  "sg": {
+    "repo": "sgl-project/sglang",
+    "commit": "89bc68f1ddce134674d312a5d317efc56d91774e",
+    "sha256": "213f45702e4c10249f601b77fcdc30c6a68075c54b10143bff394ea948ab16da"
+  }
+}

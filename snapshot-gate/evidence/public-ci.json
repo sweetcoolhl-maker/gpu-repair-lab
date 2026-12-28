@@ -1,0 +1,22 @@
+{
+  "run": 49109036532,
+  "job": 151070382074,
+  "artifact": 16676963696,
+  "sha256": "6594ce70c8d45ed74a93cd85daaa7218652a55c6be42baf05028d815a1b33951",
+  "commit": "bccd2dcc5797552d572c18f2ac99ba96facc6d53",
+  "outcome": "passed",
+  "model": "Qwen/Qwen3-0.6B",
+  "device": "NVIDIA-A100-SXM4-80GB",
+  "tp": 1,
+  "seconds": {
+    "source.ready": 343.657889,
+    "checkpoint.requested": 348.119274,
+    "checkpoint.ready": 400.870711,
+    "restore.requested": 411.283927,
+    "traffic.ready": 465.577407,
+    "inference.verified": 471.123984
+  },
+  "ready_to_request": 4.461385,
+  "requested_to_snapshot": 52.751437,
+  "restore_to_traffic": 54.29348
+}

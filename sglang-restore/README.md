@@ -1,5 +1,7 @@
 # SGLang 拒绝恢复后，为什么不能继续拍快照？
 
+[后续交叉验证](../snapshot-gate/README.md) 接入 Snapshot 的真实 Go 探针、恢复通知和示例中的中转程序。捕获时机与拒绝恢复的副作用分别统计。
+
 [候选补丁](restore.patch) · [英文 PR 草稿](PR_BODY.md) · [原生测试日志](evidence/README.md) · [原版 HTTP 记录](evidence/http-main.csv) · [补丁 HTTP 记录](evidence/http-patched.csv) · [查重范围](evidence/search.json)
 
 **建议提交一项小型正确性修复。** 正常轮询的调用方没有额外收益。问题发生在一次恢复被拒绝后。原版已经恢复了部分副本的 KV 缓存，导致仍在等待拍快照的控制器即使等到其余副本排空，也等不到全组准备好。补丁只在已有状态查询明确显示正在准备或已经失败时拦住恢复命令。对外尚未提交 PR。

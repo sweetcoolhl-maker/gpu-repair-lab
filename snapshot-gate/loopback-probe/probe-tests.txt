@@ -1,0 +1,221 @@
+=== RUN   TestFileExists
+=== RUN   TestFileExists/regular_file,_with_a_quote_and_a_space_in_its_name
+=== RUN   TestFileExists/symlink_to_a_regular_file
+=== RUN   TestFileExists/missing
+=== RUN   TestFileExists/missing_parent
+=== RUN   TestFileExists/directory
+--- PASS: TestFileExists (0.03s)
+    --- PASS: TestFileExists/regular_file,_with_a_quote_and_a_space_in_its_name (0.01s)
+    --- PASS: TestFileExists/symlink_to_a_regular_file (0.01s)
+    --- PASS: TestFileExists/missing (0.01s)
+    --- PASS: TestFileExists/missing_parent (0.01s)
+    --- PASS: TestFileExists/directory (0.01s)
+=== RUN   TestCreateMarker
+=== RUN   TestCreateMarker/new_file
+=== RUN   TestCreateMarker/existing_regular_file
+=== RUN   TestCreateMarker/existing_directory
+=== RUN   TestCreateMarker/missing_parent
+--- PASS: TestCreateMarker (0.02s)
+    --- PASS: TestCreateMarker/new_file (0.01s)
+    --- PASS: TestCreateMarker/existing_regular_file (0.01s)
+    --- PASS: TestCreateMarker/existing_directory (0.01s)
+    --- PASS: TestCreateMarker/missing_parent (0.01s)
+=== RUN   TestFileActionsReportARuntimeThatCouldNotRunThem
+--- PASS: TestFileActionsReportARuntimeThatCouldNotRunThem (0.00s)
+=== RUN   TestFileActionsRunTheScriptOnce
+--- PASS: TestFileActionsRunTheScriptOnce (0.00s)
+=== RUN   TestFileActionsKeepToOneTimeout
+--- PASS: TestFileActionsKeepToOneTimeout (0.50s)
+=== RUN   TestFileActionsFindTheShellInTheImage
+=== RUN   TestFileActionsFindTheShellInTheImage//bin/sh_after_exec_error
+=== RUN   TestFileActionsFindTheShellInTheImage//bin/sh_after_exit_127
+=== RUN   TestFileActionsFindTheShellInTheImage//usr/bin/sh_after_exit_127
+=== RUN   TestFileActionsFindTheShellInTheImage//usr/bin/sh_after_exec_error
+=== RUN   TestFileActionsFindTheShellInTheImage//bin/busybox_after_exec_error
+=== RUN   TestFileActionsFindTheShellInTheImage//bin/busybox_after_exit_127
+=== RUN   TestFileActionsFindTheShellInTheImage//busybox/sh_after_exec_error
+=== RUN   TestFileActionsFindTheShellInTheImage//busybox/sh_after_exit_127
+--- PASS: TestFileActionsFindTheShellInTheImage (0.08s)
+    --- PASS: TestFileActionsFindTheShellInTheImage//bin/sh_after_exec_error (0.02s)
+    --- PASS: TestFileActionsFindTheShellInTheImage//bin/sh_after_exit_127 (0.01s)
+    --- PASS: TestFileActionsFindTheShellInTheImage//usr/bin/sh_after_exit_127 (0.01s)
+    --- PASS: TestFileActionsFindTheShellInTheImage//usr/bin/sh_after_exec_error (0.01s)
+    --- PASS: TestFileActionsFindTheShellInTheImage//bin/busybox_after_exec_error (0.01s)
+    --- PASS: TestFileActionsFindTheShellInTheImage//bin/busybox_after_exit_127 (0.01s)
+    --- PASS: TestFileActionsFindTheShellInTheImage//busybox/sh_after_exec_error (0.01s)
+    --- PASS: TestFileActionsFindTheShellInTheImage//busybox/sh_after_exit_127 (0.01s)
+=== RUN   TestHTTPStatus
+=== RUN   TestHTTPStatus/GET_200
+=== RUN   TestHTTPStatus/POST_200
+=== RUN   TestHTTPStatus/GET_204
+=== RUN   TestHTTPStatus/POST_204
+=== RUN   TestHTTPStatus/GET_304
+=== RUN   TestHTTPStatus/POST_304
+=== RUN   TestHTTPStatus/GET_400
+=== RUN   TestHTTPStatus/POST_400
+=== RUN   TestHTTPStatus/GET_404
+=== RUN   TestHTTPStatus/POST_404
+=== RUN   TestHTTPStatus/GET_503
+=== RUN   TestHTTPStatus/POST_503
+--- PASS: TestHTTPStatus (0.00s)
+    --- PASS: TestHTTPStatus/GET_200 (0.00s)
+    --- PASS: TestHTTPStatus/POST_200 (0.00s)
+    --- PASS: TestHTTPStatus/GET_204 (0.00s)
+    --- PASS: TestHTTPStatus/POST_204 (0.00s)
+    --- PASS: TestHTTPStatus/GET_304 (0.00s)
+    --- PASS: TestHTTPStatus/POST_304 (0.00s)
+    --- PASS: TestHTTPStatus/GET_400 (0.00s)
+    --- PASS: TestHTTPStatus/POST_400 (0.00s)
+    --- PASS: TestHTTPStatus/GET_404 (0.00s)
+    --- PASS: TestHTTPStatus/POST_404 (0.00s)
+    --- PASS: TestHTTPStatus/GET_503 (0.00s)
+    --- PASS: TestHTTPStatus/POST_503 (0.00s)
+=== RUN   TestHTTPSendsKubeletStyleHeaders
+--- PASS: TestHTTPSendsKubeletStyleHeaders (0.00s)
+=== RUN   TestHTTPFollowsNoRedirects
+=== RUN   TestHTTPFollowsNoRedirects/GET_to_/other
+=== RUN   TestHTTPFollowsNoRedirects/POST_to_/other
+=== RUN   TestHTTPFollowsNoRedirects/GET_to_http://other.invalid/
+=== RUN   TestHTTPFollowsNoRedirects/POST_to_http://other.invalid/
+--- PASS: TestHTTPFollowsNoRedirects (0.00s)
+    --- PASS: TestHTTPFollowsNoRedirects/GET_to_/other (0.00s)
+    --- PASS: TestHTTPFollowsNoRedirects/POST_to_/other (0.00s)
+    --- PASS: TestHTTPFollowsNoRedirects/GET_to_http://other.invalid/ (0.00s)
+    --- PASS: TestHTTPFollowsNoRedirects/POST_to_http://other.invalid/ (0.00s)
+=== RUN   TestHTTPClientIgnoresTheProxyEnvironment
+--- PASS: TestHTTPClientIgnoresTheProxyEnvironment (0.00s)
+=== RUN   TestHTTPTimeout
+--- PASS: TestHTTPTimeout (0.10s)
+=== RUN   TestHTTPConnectionRefused
+--- PASS: TestHTTPConnectionRefused (0.00s)
+=== RUN   TestRequestURL
+=== RUN   TestRequestURL//checkpoint/status
+=== RUN   TestRequestURL//resume
+=== RUN   TestRequestURL/#00
+=== RUN   TestRequestURL/status
+=== RUN   TestRequestURL//x?y=1
+=== RUN   TestRequestURL//a_b
+=== RUN   TestRequestURL///other.example/x
+=== RUN   TestRequestURL/https://other.example/x
+--- PASS: TestRequestURL (0.00s)
+    --- PASS: TestRequestURL//checkpoint/status (0.00s)
+    --- PASS: TestRequestURL//resume (0.00s)
+    --- PASS: TestRequestURL/#00 (0.00s)
+    --- PASS: TestRequestURL/status (0.00s)
+    --- PASS: TestRequestURL//x?y=1 (0.00s)
+    --- PASS: TestRequestURL//a_b (0.00s)
+    --- PASS: TestRequestURL///other.example/x (0.00s)
+    --- PASS: TestRequestURL/https://other.example/x (0.00s)
+=== RUN   TestResolvePort
+=== RUN   TestResolvePort/number
+=== RUN   TestResolvePort/name
+=== RUN   TestResolvePort/unknown_name
+=== RUN   TestResolvePort/unknown_container
+=== RUN   TestResolvePort/zero
+=== RUN   TestResolvePort/named_zero
+=== RUN   TestResolvePort/too_large
+--- PASS: TestResolvePort (0.00s)
+    --- PASS: TestResolvePort/number (0.00s)
+    --- PASS: TestResolvePort/name (0.00s)
+    --- PASS: TestResolvePort/unknown_name (0.00s)
+    --- PASS: TestResolvePort/unknown_container (0.00s)
+    --- PASS: TestResolvePort/zero (0.00s)
+    --- PASS: TestResolvePort/named_zero (0.00s)
+    --- PASS: TestResolvePort/too_large (0.00s)
+=== RUN   TestHTTPTarget
+--- PASS: TestHTTPTarget (0.00s)
+=== RUN   TestCheckWritePath
+=== RUN   TestCheckWritePath/container_filesystem
+=== RUN   TestCheckWritePath/any_volume
+=== RUN   TestCheckWritePath/own_file_in_the_control_volume
+=== RUN   TestCheckWritePath/Snapshot's_file_in_the_control_volume
+=== RUN   TestCheckWritePath/the_cold-start_request_in_the_control_volume
+=== RUN   TestCheckWritePath/Snapshot's_file_in_the_sentinel_directory
+=== RUN   TestCheckWritePath/the_cold-start_request_in_the_sentinel_directory
+=== RUN   TestCheckWritePath/own_file_in_the_sentinel_directory
+=== RUN   TestCheckWritePath/Snapshot's_file_name_elsewhere
+--- PASS: TestCheckWritePath (0.00s)
+    --- PASS: TestCheckWritePath/container_filesystem (0.00s)
+    --- PASS: TestCheckWritePath/any_volume (0.00s)
+    --- PASS: TestCheckWritePath/own_file_in_the_control_volume (0.00s)
+    --- PASS: TestCheckWritePath/Snapshot's_file_in_the_control_volume (0.00s)
+    --- PASS: TestCheckWritePath/the_cold-start_request_in_the_control_volume (0.00s)
+    --- PASS: TestCheckWritePath/Snapshot's_file_in_the_sentinel_directory (0.00s)
+    --- PASS: TestCheckWritePath/the_cold-start_request_in_the_sentinel_directory (0.00s)
+    --- PASS: TestCheckWritePath/own_file_in_the_sentinel_directory (0.00s)
+    --- PASS: TestCheckWritePath/Snapshot's_file_name_elsewhere (0.00s)
+=== RUN   TestFilePostRestore
+--- PASS: TestFilePostRestore (0.02s)
+=== RUN   TestHTTPPostRestoreCheck
+=== RUN   TestHTTPPostRestoreCheck/named_port
+=== RUN   TestHTTPPostRestoreCheck/unknown_port_name
+=== RUN   TestHTTPPostRestoreCheck/path_that_doesn't_parse
+--- PASS: TestHTTPPostRestoreCheck (0.00s)
+    --- PASS: TestHTTPPostRestoreCheck/named_port (0.00s)
+    --- PASS: TestHTTPPostRestoreCheck/unknown_port_name (0.00s)
+    --- PASS: TestHTTPPostRestoreCheck/path_that_doesn't_parse (0.00s)
+=== RUN   TestReadyCondition
+=== RUN   TestReadyCondition/ready_in_a_running_Pod
+=== RUN   TestReadyCondition/not_ready
+=== RUN   TestReadyCondition/ready_in_a_Pod_that_isn't_running
+--- PASS: TestReadyCondition (0.00s)
+    --- PASS: TestReadyCondition/ready_in_a_running_Pod (0.00s)
+    --- PASS: TestReadyCondition/not_ready (0.00s)
+    --- PASS: TestReadyCondition/ready_in_a_Pod_that_isn't_running (0.00s)
+=== RUN   TestFileProbe
+--- PASS: TestFileProbe (0.01s)
+=== RUN   TestHTTPProbeCheck
+=== RUN   TestHTTPProbeCheck/named_port
+=== RUN   TestHTTPProbeCheck/unknown_port_name
+=== RUN   TestHTTPProbeCheck/path_that_doesn't_parse
+--- PASS: TestHTTPProbeCheck (0.00s)
+    --- PASS: TestHTTPProbeCheck/named_port (0.00s)
+    --- PASS: TestHTTPProbeCheck/unknown_port_name (0.00s)
+    --- PASS: TestHTTPProbeCheck/path_that_doesn't_parse (0.00s)
+PASS
+ok  	github.com/ai-dynamo/snapshot/agent/internal/lifecyclehooks	1.025s
+=== RUN   TestGuideProbe
+=== RUN   TestGuideProbe/qwen3-0.6b
+    main_test.go:64: path=/health status=200 ready=true timeout=false
+    main_test.go:64: path=/empty status=204 ready=true timeout=false
+    main_test.go:64: path=/ready status=503 ready=false timeout=false
+    main_test.go:64: path=/redirect status=302 ready=false timeout=false
+    main_test.go:64: path=/timeout status=0 ready=false timeout=true
+=== RUN   TestGuideProbe/deepseek-v4.1-flash
+    main_test.go:64: path=/health status=200 ready=true timeout=false
+    main_test.go:64: path=/empty status=204 ready=true timeout=false
+    main_test.go:64: path=/ready status=503 ready=false timeout=false
+    main_test.go:64: path=/redirect status=302 ready=false timeout=false
+    main_test.go:64: path=/timeout status=0 ready=false timeout=true
+=== RUN   TestGuideProbe/glm-5.3
+    main_test.go:64: path=/health status=200 ready=true timeout=false
+    main_test.go:64: path=/empty status=204 ready=true timeout=false
+    main_test.go:64: path=/ready status=503 ready=false timeout=false
+    main_test.go:64: path=/redirect status=302 ready=false timeout=false
+    main_test.go:64: path=/timeout status=0 ready=false timeout=true
+--- PASS: TestGuideProbe (3.02s)
+    --- PASS: TestGuideProbe/qwen3-0.6b (1.01s)
+    --- PASS: TestGuideProbe/deepseek-v4.1-flash (1.01s)
+    --- PASS: TestGuideProbe/glm-5.3 (1.01s)
+=== RUN   TestGuideNotify
+=== RUN   TestGuideNotify/qwen3-0.6b
+    main_test.go:117: path=/resume status=204 ready=true timeout=false
+    main_test.go:117: path=/rejected status=409 ready=false timeout=false
+    main_test.go:117: path=/failed status=503 ready=false timeout=false
+    main_test.go:117: path=/moved status=302 ready=false timeout=false
+=== RUN   TestGuideNotify/deepseek-v4.1-flash
+    main_test.go:117: path=/resume status=204 ready=true timeout=false
+    main_test.go:117: path=/rejected status=409 ready=false timeout=false
+    main_test.go:117: path=/failed status=503 ready=false timeout=false
+    main_test.go:117: path=/moved status=302 ready=false timeout=false
+=== RUN   TestGuideNotify/glm-5.3
+    main_test.go:117: path=/resume status=204 ready=true timeout=false
+    main_test.go:117: path=/rejected status=409 ready=false timeout=false
+    main_test.go:117: path=/failed status=503 ready=false timeout=false
+    main_test.go:117: path=/moved status=302 ready=false timeout=false
+--- PASS: TestGuideNotify (0.01s)
+    --- PASS: TestGuideNotify/qwen3-0.6b (0.00s)
+    --- PASS: TestGuideNotify/deepseek-v4.1-flash (0.01s)
+    --- PASS: TestGuideNotify/glm-5.3 (0.00s)
+PASS
+ok  	github.com/ai-dynamo/snapshot/agent/cmd/loopback-probe	3.442s

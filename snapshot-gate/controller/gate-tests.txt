@@ -1,0 +1,48 @@
+=== RUN   TestLoopbackGuideGate
+=== RUN   TestLoopbackGuideGate/preparing_200
+    guide_gate_test.go:190: ms=0 container=a GET=1 status=200 streak=1 ready=true next_ms=-1
+=== RUN   TestLoopbackGuideGate/preparing_200_twice
+    guide_gate_test.go:190: ms=0 container=a GET=1 status=200 streak=1 ready=false next_ms=1000
+    guide_gate_test.go:190: ms=1000 container=a GET=1 status=200 streak=2 ready=true next_ms=-1
+=== RUN   TestLoopbackGuideGate/unavailable_then_failed_then_healthy
+    guide_gate_test.go:190: ms=0 container=a GET=1 status=503 streak=0 ready=false next_ms=1000
+    guide_gate_test.go:190: ms=999 container=a GET=0 status=0 streak=0 ready=false next_ms=1000
+    guide_gate_test.go:190: ms=1000 container=a GET=1 status=500 streak=0 ready=false next_ms=2000
+    guide_gate_test.go:190: ms=2000 container=a GET=1 status=200 streak=1 ready=true next_ms=-1
+=== RUN   TestLoopbackGuideGate/failure_breaks_recovered_streak
+    guide_gate_test.go:190: ms=0 container=a GET=1 status=503 streak=0 ready=false next_ms=1000
+    guide_gate_test.go:190: ms=1000 container=a GET=1 status=200 streak=1 ready=false next_ms=2000
+    guide_gate_test.go:190: ms=1999 container=a GET=0 status=0 streak=1 ready=false next_ms=2000
+    guide_gate_test.go:190: ms=2000 container=a GET=1 status=500 streak=0 ready=false next_ms=3000
+    guide_gate_test.go:190: ms=3000 container=a GET=1 status=200 streak=1 ready=false next_ms=4000
+    guide_gate_test.go:190: ms=4000 container=a GET=1 status=503 streak=0 ready=false next_ms=5000
+    guide_gate_test.go:190: ms=5000 container=a GET=1 status=200 streak=1 ready=false next_ms=6000
+    guide_gate_test.go:190: ms=6000 container=a GET=1 status=200 streak=2 ready=true next_ms=-1
+=== RUN   TestLoopbackGuideGate/restart_inside_period
+    guide_gate_test.go:190: ms=0 container=a GET=1 status=200 streak=1 ready=false next_ms=1000
+    guide_gate_test.go:190: ms=500 container=b GET=1 status=200 streak=1 ready=false next_ms=1500
+    guide_gate_test.go:190: ms=1000 container=b GET=0 status=0 streak=1 ready=false next_ms=1500
+    guide_gate_test.go:190: ms=1500 container=b GET=1 status=200 streak=2 ready=true next_ms=-1
+=== RUN   TestLoopbackGuideGate/restart_with_delay
+    guide_gate_test.go:190: ms=0 container=a GET=0 status=0 streak=0 ready=false next_ms=1000
+    guide_gate_test.go:190: ms=1000 container=a GET=1 status=200 streak=1 ready=false next_ms=2000
+    guide_gate_test.go:190: ms=1100 container=b GET=0 status=0 streak=0 ready=false next_ms=2100
+    guide_gate_test.go:190: ms=2000 container=b GET=0 status=0 streak=0 ready=false next_ms=2100
+    guide_gate_test.go:190: ms=2100 container=b GET=1 status=200 streak=1 ready=false next_ms=3100
+    guide_gate_test.go:190: ms=3100 container=b GET=1 status=200 streak=2 ready=true next_ms=-1
+=== RUN   TestLoopbackGuideGate/not_running_then_late_reconcile
+    guide_gate_test.go:190: ms=0 container= GET=0 status=0 streak=0 ready=false next_ms=-1
+    guide_gate_test.go:190: ms=400 container=a GET=1 status=503 streak=0 ready=false next_ms=1400
+    guide_gate_test.go:190: ms=1570 container=a GET=1 status=500 streak=0 ready=false next_ms=2570
+    guide_gate_test.go:190: ms=2500 container=a GET=0 status=0 streak=0 ready=false next_ms=2570
+    guide_gate_test.go:190: ms=2570 container=a GET=1 status=200 streak=1 ready=true next_ms=-1
+--- PASS: TestLoopbackGuideGate (0.01s)
+    --- PASS: TestLoopbackGuideGate/preparing_200 (0.00s)
+    --- PASS: TestLoopbackGuideGate/preparing_200_twice (0.00s)
+    --- PASS: TestLoopbackGuideGate/unavailable_then_failed_then_healthy (0.00s)
+    --- PASS: TestLoopbackGuideGate/failure_breaks_recovered_streak (0.00s)
+    --- PASS: TestLoopbackGuideGate/restart_inside_period (0.00s)
+    --- PASS: TestLoopbackGuideGate/restart_with_delay (0.00s)
+    --- PASS: TestLoopbackGuideGate/not_running_then_late_reconcile (0.00s)
+PASS
+ok  	command-line-arguments	0.333s

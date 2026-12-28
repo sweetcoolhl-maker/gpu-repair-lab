@@ -1,0 +1,8 @@
+Snapshot hooks, manifest tests and 7 controller cases passed
+sg 15 passed, 2 warnings in 11.68s
+sg all four traces match
+sgfix 17 passed, 2 warnings in 10.75s
+sgfix all four traces match
+night all four traces match
+release all four traces match
+CI event offsets matched

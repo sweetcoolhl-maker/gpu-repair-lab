@@ -1,0 +1,17 @@
+engine,stratum,probe,cases,admitted,not_prepared,rejected_hooks,partial_on_refusal,ready_at_end
+stock,guide_idle,health,3,3,0,0,0,3
+stock,guide_idle,confirmed,3,3,0,0,0,3
+stock,one_rank_injected,health,2,2,2,5,0,1
+stock,one_rank_injected,confirmed,2,1,0,0,0,1
+stock,changed_layout,health,4,4,3,7,1,3
+stock,changed_layout,confirmed,4,3,0,0,0,3
+stock,all_controlled,health,9,9,5,12,1,7
+stock,all_controlled,confirmed,9,7,0,0,0,7
+restore_patch,guide_idle,health,3,3,0,0,0,3
+restore_patch,guide_idle,confirmed,3,3,0,0,0,3
+restore_patch,one_rank_injected,health,2,2,2,5,0,1
+restore_patch,one_rank_injected,confirmed,2,1,0,0,0,1
+restore_patch,changed_layout,health,4,4,3,7,0,3
+restore_patch,changed_layout,confirmed,4,3,0,0,0,3
+restore_patch,all_controlled,health,9,9,5,12,0,7
+restore_patch,all_controlled,confirmed,9,7,0,0,0,7

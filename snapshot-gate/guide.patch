@@ -1,0 +1,107 @@
+diff --git a/docs/using-snapshot/supported-frameworks/sglang.md b/docs/using-snapshot/supported-frameworks/sglang.md
+index 3d552e3..f204b9c 100644
+--- a/docs/using-snapshot/supported-frameworks/sglang.md
++++ b/docs/using-snapshot/supported-frameworks/sglang.md
+@@ -19,19 +19,26 @@ Before you start, complete [Before You Start](../README.md#before-you-start) and
+ ### Before the Checkpoint
+
+ The server loads the model selected in the capture manifest and runs one warmup
+-generation. Then `--checkpoint-prepare-on-startup` pauses generation and
+-releases the KV cache, as `POST /checkpoint/prepare` does, while keeping model
+-weights on the GPU. `GET /health` returns a 200 status only after both
+-operations succeed. The paused server runs no generation until it resumes.
++generation. Then `--checkpoint-prepare-on-startup` pauses generation and starts
++releasing the KV cache while keeping model weights on the GPU. Preparation
++may continue after startup. The server stays paused until it resumes.
+
+ The server enables SGLang's memory saver and keeps CPU weight backup off.
+ Weights are saved directly from GPU memory without a CPU backup copy.
+
+-The recipe uses `/health` as the signal that the server is safe to checkpoint.
+-It is the readiness probe of the source Deployment, and the
+-`checkpointReadinessProbe` of the `SnapshotJob`. A `SnapshotJob` without this
+-probe waits for a `ready-for-snapshot` file, which SGLang does not write. See
+-[Lifecycle Hooks](../../reference/workload-contract.md#lifecycle-hooks).
++The source Deployment and the `SnapshotJob` both probe `/health`. This assumes
++that preparation finishes before the probe succeeds. With generation checks
++disabled, a healthy server can still be preparing or have failed to release
++the KV cache. Only `GET /checkpoint/status` returning 200 with `prepared`
++confirms preparation.
++
++Keep the supplied layouts. In particular, do not add pipeline parallelism
++to this recipe. With multiple pipeline stages, preparation completes in a
++later scheduler step. The `SnapshotJob` probe cannot send the admin header
++needed by the status route. Do not substitute that path directly or remove
++the probe. Without it the job waits for a file that SGLang does not write.
++For asynchronous preparation, use the manual check below with a
++`PodSnapshot` before requesting capture.
+
+ ### After the Restore
+
+@@ -134,8 +141,8 @@ set in the Deployment's Pod template.
+
+ ### Eight-GPU Recipes
+
+-The arguments set `--tp-size` and `--ep-size` to the GPU count. Set `--dp-size`
+-in the same list for other layouts. Both places pin a `revision` of the model.
++The arguments set `--tp-size` and `--ep-size` to the GPU count. Both recipes
++pin a `revision` of the model.
+
+ ## Deploy the Source Pod
+
+@@ -172,9 +179,8 @@ source replica itself. Continue with
+      --filename sglang/capture/glm-5.3.yaml
+    ```
+
+-2. Wait until the SGLang replica finishes initialization and becomes safe to
+-   checkpoint. The readiness probe succeeds after the server is prepared and
+-   answers `/health`. Allow `--timeout=60m` for an eight-GPU recipe, because
++2. Wait for the deployment to become ready. Allow `--timeout=60m` for an
++   eight-GPU recipe, because
+    its first run downloads the model:
+
+    ```bash
+@@ -184,9 +190,7 @@ source replica itself. Continue with
+      --timeout=30m
+    ```
+
+-3. List the generated pod. Use its name in the recipe's `PodSnapshot`,
+-   [`capture/qwen3-0.6b-podsnapshot.yaml`](../sglang/capture/qwen3-0.6b-podsnapshot.yaml),
+-   when you checkpoint in [Checkpoint a Pod](../checkpoint.md):
++3. List the generated pod.
+
+    ```bash
+    kubectl get pods \
+@@ -194,6 +198,32 @@ source replica itself. Continue with
+      --selector app=sglang-qwen3-0-6b-source
+    ```
+
++4. Set `SOURCE_POD` to the pod name. Verify the same pod you will capture.
++   This command needs permission to run a command in the container. The
++   server's admin value stays inside it.
++
++   ```bash
++   kubectl exec -i --namespace "$WORKLOAD_NAMESPACE" "$SOURCE_POD" -c main -- python3 - <<'PY'
++   import http.client
++   import json
++   import os
++   import sys
++
++   conn = http.client.HTTPConnection("127.0.0.1", 8000, timeout=3)
++   conn.request("GET", "/checkpoint/status", headers={
++       "Authorization": "Bearer " + os.environ["SGLANG_ADMIN_API_KEY"]
++   })
++   reply = conn.getresponse()
++   state = json.load(reply)["state"]
++   print(reply.status, state)
++   sys.exit(0 if (reply.status, state) == (200, "prepared") else 1)
++   PY
++   ```
++
++   Proceed with [Checkpoint a Pod](../checkpoint.md) only on `200 prepared`.
++   Retry a `503 preparing` response. Stop on failure or an unexpected state.
++   Keep the workload paused and repeat the check if the pod changes.
++
+ ## Next Steps
+
+ - [Checkpoint a Pod](../checkpoint.md) - Create a snapshot of the source replica
