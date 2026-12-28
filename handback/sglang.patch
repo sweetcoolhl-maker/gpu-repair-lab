@@ -1,0 +1,67 @@
+--- a/python/sglang/srt/managers/tokenizer_control_mixin.py
++++ b/python/sglang/srt/managers/tokenizer_control_mixin.py
+@@ -1032,6 +1032,16 @@
+         self.auto_create_handle_loop()
+         async with self.checkpoint_lock:
+             before = await self._call_checkpoint(CheckpointReqType.STATE)
++            # DP ranks drain independently. A refused restore must not resume
++            # KV on the ranks that already prepared. Keep RESTORING retryable.
++            if before.state == CheckpointState.PREPARING:
++                return CheckpointReqOutput(
++                    success=False,
++                    message="Cannot restore while preparing",
++                    state=before.state,
++                )
++            if before.state == CheckpointState.FAILED:
++                return before
+             out = await self._call_checkpoint(CheckpointReqType.RESTORE)
+             # Continue only the pause this cycle started, not a later user pause.
+             # With DP ranks restored by an earlier call, `before` is mixed.
+--- a/test/registered/unit/managers/test_scheduler_checkpoint_manager.py
++++ b/test/registered/unit/managers/test_scheduler_checkpoint_manager.py
+@@ -188,6 +188,45 @@
+         self.assertEqual(out.state, CheckpointState.PREPARED)
+         self.assertEqual(calls, ["pause", "release", "release"])
+
++    def test_refused_restore_leaves_prepared_dp_rank_alone(self):
++        tokenizer, ranks, calls = _server(True, False)
++        self.assertEqual(_prepare(tokenizer).state, CheckpointState.PREPARING)
++        before = [r.state for r in ranks]
++        calls.clear()
++
++        out = _restore(tokenizer)
++        self.assertFalse(out.success)
++        self.assertEqual(out.state, CheckpointState.PREPARING)
++        self.assertEqual([r.state for r in ranks], before)
++        self.assertEqual(calls, [])
++
++        ranks[1]._is_fully_idle.return_value = True
++        _on_ranks(ranks[1].check_pending)
++        self.assertEqual(_prepare(tokenizer).state, CheckpointState.PREPARED)
++        self.assertEqual(_restore(tokenizer).state, CheckpointState.RUNNING)
++        self.assertEqual(calls, ["release", "resume_kv", "resume_kv", "continue"])
++
++    def test_failed_peer_prevents_partial_restore(self):
++        tokenizer, ranks, calls = _server(
++            True, tp_size=2, release_error=RuntimeError("oom")
++        )
++        self.assertEqual(_prepare(tokenizer).state, CheckpointState.FAILED)
++        calls.clear()
++        out = _restore(tokenizer)
++        self.assertFalse(out.success)
++        self.assertEqual(out.state, CheckpointState.FAILED)
++        self.assertIn("oom", out.message)
++        self.assertEqual(calls, [])
++
++    def test_restore_redelivery_finishes_partial_progress(self):
++        tokenizer, ranks, calls = _server(True, True)
++        _prepare(tokenizer)
++        # An interrupted restore reached just the first DP rank.
++        ranks[0].handle(CheckpointReqInput(req_type=CheckpointReqType.RESTORE))
++        calls.clear()
++        self.assertEqual(_restore(tokenizer).state, CheckpointState.RUNNING)
++        self.assertEqual(calls, ["resume_kv", "continue"])
++
+     def test_continue_queries_the_scheduler_only_after_a_prepare(self):
+         """The scripted runtime answers /continue_generation without stepping
+         the scheduler, so a state query before any prepare would never return."""

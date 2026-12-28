@@ -1,0 +1,7 @@
+scenario,groups,drained,reports,current,unlocked_before_finish,acquired,backward,step,median_last_rank_drained_to_unlock_ms
+lost,30,30,0,0,30,0,0,0,0.423
+residual,30,30,30,30,0,0,0,0,2.746
+restore_equal,30,30,30,30,30,30,30,30,0.429
+restore_late,30,30,30,30,30,30,30,30,41.304
+stale,30,30,30,0,30,0,0,0,0.482
+veto,30,30,30,30,30,30,30,0,0.431

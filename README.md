@@ -1,5 +1,17 @@
 # GPU Repair Lab
 
+## Can training actually use the returned devices?
+
+A [small SGLang patch](handback/sglang.patch) prevents a refused checkpoint restore from resuming KV on already prepared peers. Across **44** mixed DP/TP readiness cases, the original control path issued 117 partial resumes. The patch issued zero, with no extra normal-path fan-out. A fresh client preflight also avoided those cases but could become stale.
+
+A separate CPU test follows Dynamo's Python WorkerDrain through a real process lock to a PyTorch DDP optimizer step. In 30 injected cases every current-generation report said success while a resource remained held. Actual acquisition caught all 30. Two other campaigns paired 2,352 training trials and measured the time spent holding incomplete groups. GPU performance remains unmeasured.
+
+```sh
+python3 -m handback.training.bridge --verify-only --output handback/training/bridge.jsonl
+```
+
+[中文结论](HANDBACK.md) · [Reproduce](HANDBACK_METHODS.md) · [Protocol](HANDBACK_PROTOCOL.md) · [CPU training](handback/training/) · [Cases](handback/results/groups.csv)
+
 ## Does Dynamo need every frontend to acknowledge withdrawal?
 
 [Issue #19705](https://github.com/ai-dynamo/dynamo/issues/19705) asks how to borrow training GPUs for inference. In a native two-frontend CPU check with one deliberately stale discovery view, enabling one migration recovered **24/24** requests versus **22/24** with migration disabled at either tested grace. Each configuration ran once.
