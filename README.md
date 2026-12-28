@@ -1,5 +1,21 @@
 # GPU Repair Lab
 
+## Is it worth keeping a checkpoint alive between preemption and restart?
+
+**Start with the original reader groups and a cheap completeness check.** In 225 of 300 calibrated model cells, jointly choosing a victim and protection tied the same runtime behind that simple selector. The largest extra saving in the grid was 0.030 equivalent training steps per decision. Risk estimation errors produced regressions.
+
+Four local CPU/Gloo processes ran 135 NVRx-backed cases. Normal checkpoint cleanup with a usable newer generation needed no lease. In a two-stage purge, protecting only the current last copies failed when the second notice went missing. Holding one complete generation from the first notice worked. A local hard link could not survive loss of its storage domain.
+
+A separate replay uses **4,060 public Philly retry intervals**. Only the workload clock and allocation shapes come from the log. Faults, prices and capacity are modeled. With reliable notices, incremental protection saved reservation space but very little net cost against retaining a complete set on first notice. At 90% delivery that comparison reversed in the two-deletion example. No GPU speedup claim.
+
+[中文结论与上游证据](RETENTION.md) · [Methods](LEASE_METHODS.md) · [Protocol](LEASE_PROTOCOL.md) · [Results](LEASE_RESULTS.txt) · [Raw evidence](retention/)
+
+```sh
+python3 -m unittest -v test_state test_lease
+python3 lease_study.py  # offline models and recorded native outcomes
+python3 lease_budget.py --event hit_gpu --probability 0.01 --gain 30  # illustrative inputs
+```
+
 ## Can the preempted job actually recover?
 
 **The earlier 24.9% depended on constructed fast paths.** A hot-first rule reproduces all 5,034 original finish-first decisions. With the same information, optimizing total disruption saves another 0.234% in that model. A partial-read control erases the route benefit when reading a missing shard overlaps the peer transfer.

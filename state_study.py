@@ -23,7 +23,7 @@ SHA = '428a6f914a8c1fa091001a2d4490fb9338325ae4ff3fe289fbdbdf953e5a87bd'
 NATIVE = ('gloo', 'late', 'placements', 'routing', 'deletions', 'dcp')
 
 
-def native(tmp, out, archive):
+def source_environment(tmp, archive):
     if sys.version_info < (3, 12):
         raise RuntimeError('Use Python 3.12 or later for safe archive extraction')
     if archive is None:
@@ -41,6 +41,11 @@ def native(tmp, out, archive):
     assert (src / 'nvidia_resiliency_ext').is_dir()
     env = dict(os.environ, PYTHONPATH=str(src), PYTHONNOUSERSITE='1')
     env.setdefault('GLOO_SOCKET_IFNAME', 'lo0' if sys.platform == 'darwin' else 'lo')
+    return env
+
+
+def native(tmp, out, archive):
+    env = source_environment(tmp, archive)
     subprocess.run(
         [sys.executable, str(ROOT / 'nvrx_probe.py'), str(out)],
         check=True,
