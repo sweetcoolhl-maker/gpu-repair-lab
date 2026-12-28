@@ -1,5 +1,13 @@
 # GPU Repair Lab
 
+## Can the scheduler see a tail shift in time?
+
+With six decisions of feedback delay, a cumulative detector missed 66.65% of simulated changes from 1% to 2% risk over 300 steps at a 5% false-alarm budget. An isolated first spike was indistinguishable from the paired null until feedback arrived.
+
+In four Spot pools, conditioning on current headroom cut the **size** of the shortage by 28.87% at matched aggregate loan volume against a hindsight mixture of simple controls. It did not cut the **number** of insufficient windows. The advantage did not transfer to the MaaS pools. We also replayed time-ordered production model-switch records separately from the capacity experiment.
+
+[中文报告与决策](ONLINE.md) · [Design](ONLINE_PROTOCOL.md) · [Reproduce](ONLINE_METHODS.md) · [Results](calibration/results/) · [Streaming monitor](calibration/stream.py)
+
 ## When is a historical P99 enough to lend GPUs?
 
 An eight-worker return margin matched cost-aware admission on the base replay. Extra pricing helped when a **modeled** rare stall repeatedly forced expensive restarts. A two-margin rule captured nearly all of that gain. When the stall first appeared in evaluation the extra gain disappeared.
