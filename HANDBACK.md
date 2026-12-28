@@ -1,5 +1,7 @@
 # 推理排空之后，训练什么时候真的能用这组卡？
 
+**后续复核**　[新候选补丁、上游评审与原生 HTTP 复现](sglang-restore/README.md) 已独立整理。本文保留早期实验和当时的补丁，提交前请以新候选版本为准。
+
 [源代码补丁](handback/sglang.patch) · [研究设计](HANDBACK_PROTOCOL.md) · [方法与复现](HANDBACK_METHODS.md) · [控制面逐例记录](handback/results/cases.csv) · [训练试验](handback/training/README.md)
 
 **不建议在 Dynamo 前端再加一轮全员确认。建议让现有资源持有者和训练进程分别确认自己的操作。** 推理 worker 可以证明停止接收普通业务、当前没有未完成的请求。只有训练进程实际获得所需资源，并且组内所有成员完成了同一轮有效更新，才能证明训练已经恢复。调度器应区分可尝试接手、已接手、首步成功这三个时间点。

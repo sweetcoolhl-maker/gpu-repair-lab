@@ -1,0 +1,159 @@
+{
+  "as_of_utc": "2026-12-28",
+  "repository": "sgl-project/sglang",
+  "sort": "updated desc",
+  "limit_per_query": 30,
+  "scope": "Bounded search of PRs and issues in all states. Numbers are search hits, not independently confirmed duplicates. Some results are capped.",
+  "queries": [
+    {
+      "query": "repo:sgl-project/sglang is:pr \"checkpoint\" \"restore\" in:title",
+      "ids": [
+        41360,
+        52596,
+        59267,
+        59239,
+        43569,
+        45769,
+        32644,
+        41694,
+        48035,
+        47630,
+        46954,
+        35694,
+        40587,
+        40907,
+        33090
+      ]
+    },
+    {
+      "query": "repo:sgl-project/sglang is:pr \"checkpoint_restore\" in:body",
+      "ids": []
+    },
+    {
+      "query": "repo:sgl-project/sglang is:issue \"checkpoint\" \"restore\" \"PREPARED\" in:body",
+      "ids": [
+        61212,
+        58943,
+        44523,
+        41351,
+        49536,
+        48626
+      ]
+    },
+    {
+      "query": "repo:sgl-project/sglang is:pr \"checkpoint\" \"restore\" \"PREPARING\" in:body",
+      "ids": [
+        61645,
+        61778,
+        45769,
+        51547,
+        49195,
+        44723,
+        47142
+      ]
+    },
+    {
+      "query": "repo:sgl-project/sglang is:pr \"Cannot restore while preparing\"",
+      "ids": []
+    },
+    {
+      "query": "repo:sgl-project/sglang is:issue \"checkpoint_restore\"",
+      "ids": []
+    },
+    {
+      "query": "repo:sgl-project/sglang is:pr \"checkpoint\" \"DP\" \"restore\" in:body",
+      "ids": [
+        51570,
+        40998,
+        59622,
+        53840,
+        48682,
+        54431,
+        61753,
+        62102,
+        55812,
+        61645,
+        54949,
+        52384,
+        49613,
+        58929,
+        58665,
+        58001,
+        38325,
+        33924,
+        60784,
+        55218,
+        52021,
+        46842,
+        60834,
+        52067,
+        52426,
+        60012,
+        46532,
+        42103,
+        46862,
+        53544
+      ]
+    },
+    {
+      "query": "repo:sgl-project/sglang is:issue \"checkpoint\" \"DP\" \"restore\" in:body",
+      "ids": [
+        61394,
+        62349,
+        60660,
+        53712,
+        33522,
+        37813,
+        61666,
+        59872,
+        60010,
+        48822,
+        49801,
+        45367,
+        44523,
+        55419,
+        40558,
+        52501,
+        52031,
+        47624,
+        39279,
+        46678,
+        46764,
+        29562,
+        34211,
+        33656,
+        33015,
+        31783,
+        31120,
+        29010,
+        29363,
+        24119
+      ]
+    }
+  ],
+  "manual_review": {
+    "lifecycle": [
+      44523,
+      45769,
+      56332,
+      59239,
+      58195
+    ],
+    "cancelled_rpc": [
+      58765,
+      42694,
+      58807
+    ],
+    "other_snapshots": [
+      59872,
+      62349,
+      58943
+    ],
+    "ai-dynamo/snapshot": [
+      1435,
+      1436,
+      1437,
+      1438
+    ]
+  }
+}

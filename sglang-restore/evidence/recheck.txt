@@ -1,0 +1,18 @@
+upstream 77f0a90153afcded1083401b527b97b79da478ff
+local_candidate 60baa948a051434bc76140b1e880b27b6a9a8009
+candidate_tree 61ab190d23208b6de5bdf5713f5624cdc89b27d8
+ .../sglang/srt/managers/tokenizer_control_mixin.py | 10 ++++++
+ .../managers/test_scheduler_checkpoint_manager.py  | 38 ++++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+All checks passed!
+pre-commit hooks passed (inapplicable hooks skipped)
+21
+............                                                             [100%]
+12 passed in 6.42s
+Additional negative control and ASGI replay on eefd3368
+main 25 matched HTTP responses
+patched 25 matched HTTP responses
+overbroad guard 12 tests, only failure test_restore_redelivery_finishes_partial_progress
+Additional compatibility run 34b66b97824235f180cb9fc7fb9b436d7f63b747
+............                                                             [100%]
+12 passed in 7.52s

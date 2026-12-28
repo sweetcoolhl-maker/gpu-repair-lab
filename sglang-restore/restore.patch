@@ -1,0 +1,77 @@
+diff --git a/python/sglang/srt/managers/tokenizer_control_mixin.py b/python/sglang/srt/managers/tokenizer_control_mixin.py
+index 448d2b20..e5831f1a 100644
+--- a/python/sglang/srt/managers/tokenizer_control_mixin.py
++++ b/python/sglang/srt/managers/tokenizer_control_mixin.py
+@@ -1032,6 +1032,16 @@ class TokenizerControlMixin:
+         self.auto_create_handle_loop()
+         async with self.checkpoint_lock:
+             before = await self._call_checkpoint(CheckpointReqType.STATE)
++            # DP ranks prepare independently. A refused restore must leave
++            # already prepared peers alone. RESTORING still needs redelivery.
++            if before.state == CheckpointState.PREPARING:
++                return CheckpointReqOutput(
++                    success=False,
++                    message="Cannot restore while preparing",
++                    state=before.state,
++                )
++            if before.state == CheckpointState.FAILED:
++                return before
+             out = await self._call_checkpoint(CheckpointReqType.RESTORE)
+             # Continue only the pause this cycle started, not a later user pause.
+             # With DP ranks restored by an earlier call, `before` is mixed.
+diff --git a/test/registered/unit/managers/test_scheduler_checkpoint_manager.py b/test/registered/unit/managers/test_scheduler_checkpoint_manager.py
+index b990f9af..db7c043b 100644
+--- a/test/registered/unit/managers/test_scheduler_checkpoint_manager.py
++++ b/test/registered/unit/managers/test_scheduler_checkpoint_manager.py
+@@ -188,6 +188,35 @@ class TestCheckpointManager(unittest.TestCase):
+         self.assertEqual(out.state, CheckpointState.PREPARED)
+         self.assertEqual(calls, ["pause", "release", "release"])
+
++    def test_refused_restore_preserves_prepared_dp_rank(self):
++        """An early restore must let the pending prepare finish on every DP rank."""
++        tokenizer, ranks, calls = _server(True, False)
++        self.assertEqual(_prepare(tokenizer).state, CheckpointState.PREPARING)
++
++        out = _restore(tokenizer)
++        self.assertFalse(out.success)
++        self.assertEqual(out.state, CheckpointState.PREPARING)
++        self.assertEqual(ranks[0].state, CheckpointState.PREPARED)
++        self.assertEqual(calls, ["pause", "release"])
++
++        ranks[1]._is_fully_idle.return_value = True
++        _on_ranks(ranks[1].check_pending)
++        status = asyncio.run(TokenizerControlMixin.checkpoint_state(tokenizer))
++        self.assertEqual(status.state, CheckpointState.PREPARED)
++        self.assertEqual(_restore(tokenizer).state, CheckpointState.RUNNING)
++
++    def test_restore_redelivery_finishes_partial_progress(self):
++        """A retry must resume only the DP ranks that missed the first restore."""
++        tokenizer, ranks, calls = _server(True, True)
++        _prepare(tokenizer)
++        ranks[0].handle(CheckpointReqInput(req_type=CheckpointReqType.RESTORE))
++        status = asyncio.run(TokenizerControlMixin.checkpoint_state(tokenizer))
++        self.assertEqual(status.state, CheckpointState.RESTORING)
++        calls.clear()
++
++        self.assertEqual(_restore(tokenizer).state, CheckpointState.RUNNING)
++        self.assertEqual(calls, ["resume_kv", "continue"])
++
+     def test_continue_queries_the_scheduler_only_after_a_prepare(self):
+         """The scripted runtime answers /continue_generation without stepping
+         the scheduler, so a state query before any prepare would never return."""
+@@ -266,6 +295,15 @@ class TestCheckpointManager(unittest.TestCase):
+         self.assertEqual(out.state, CheckpointState.FAILED)
+         self.assertIn("oom", out.message)
+
++        before = [r.state for r in ranks]
++        calls.clear()
++        out = _restore(tokenizer)
++        self.assertFalse(out.success)
++        self.assertEqual(out.state, CheckpointState.FAILED)
++        self.assertIn("oom", out.message)
++        self.assertEqual([r.state for r in ranks], before)
++        self.assertEqual(calls, [])
++
+     def test_tp_ranks_release_together(self):
+         """The KV cache release runs collectives over the TP ranks, so a rank
+         that entered it while a busy peer did not would wait forever."""

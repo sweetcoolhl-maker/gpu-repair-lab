@@ -1,0 +1,88 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python
+rootdir: <source>/test
+configfile: pytest.ini
+collecting ... collected 12 items
+
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_continue_queries_the_scheduler_only_after_a_prepare PASSED [  8%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_failed_release_latches PASSED [ 16%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_failure_on_a_tp_rank_that_does_not_reply_is_reported FAILED [ 25%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_pipeline_answers_every_redelivered_restore PASSED [ 33%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_pipeline_reports_prepared_only_once_every_stage_released PASSED [ 41%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_pipeline_restore_answers_after_every_stage_resumed PASSED [ 50%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_prepare_releases_kv_cache_only_after_pause_and_drain PASSED [ 58%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_refused_restore_preserves_prepared_dp_rank FAILED [ 66%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_restore_continues_only_the_pause_of_its_cycle PASSED [ 75%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_restore_redelivery_finishes_partial_progress PASSED [ 83%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_tp_ranks_release_together PASSED [ 91%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_undrainable_retract_is_refused_on_every_dp_rank PASSED [100%]
+
+=================================== FAILURES ===================================
+_ TestCheckpointManager.test_failure_on_a_tp_rank_that_does_not_reply_is_reported _
+
+self = <test_scheduler_checkpoint_manager.TestCheckpointManager testMethod=test_failure_on_a_tp_rank_that_does_not_reply_is_reported>
+
+    def test_failure_on_a_tp_rank_that_does_not_reply_is_reported(self):
+        """Only the first TP rank of a DP rank replies to the tokenizer. If
+        another one fails to release its KV cache, the server must not report
+        prepared, or it would be captured with that KV cache."""
+        tokenizer, ranks, calls = _server(
+            True, tp_size=2, release_error=RuntimeError("oom")
+        )
+
+        out = _prepare(tokenizer)
+        self.assertEqual(
+            [r.state for r in ranks], [CheckpointState.PREPARED, CheckpointState.FAILED]
+        )
+        self.assertEqual(out.state, CheckpointState.FAILED)
+        self.assertIn("oom", out.message)
+
+        before = [r.state for r in ranks]
+        calls.clear()
+        out = _restore(tokenizer)
+        self.assertFalse(out.success)
+        self.assertEqual(out.state, CheckpointState.FAILED)
+        self.assertIn("oom", out.message)
+>       self.assertEqual([r.state for r in ranks], before)
+E       AssertionError: Lists differ: [<CheckpointState.RUNNING: 'running'>, <CheckpointState.FAILED: 'failed'>] != [<CheckpointState.PREPARED: 'prepared'>, <CheckpointState.FAILED: 'failed'>]
+E
+E       First differing element 0:
+E       <CheckpointState.RUNNING: 'running'>
+E       <CheckpointState.PREPARED: 'prepared'>
+E
+E       - [<CheckpointState.RUNNING: 'running'>, <CheckpointState.FAILED: 'failed'>]
+E       ?                    ^^^^^^    ^^^^^^
+E
+E       + [<CheckpointState.PREPARED: 'prepared'>, <CheckpointState.FAILED: 'failed'>]
+E       ?                   + ^^^^^^   + ^^^^^^
+
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py:304: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    sglang.srt.managers.scheduler_components.checkpoint_manager:checkpoint_manager.py:164 Failed to release the KV cache
+Traceback (most recent call last):
+  File "<source>/python/sglang/srt/managers/scheduler_components/checkpoint_manager.py", line 158, in _release
+    out = self._release_memory_occupation(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<source>/test/registered/unit/managers/test_scheduler_checkpoint_manager.py", line 57, in release_memory_occupation
+    raise release_error
+RuntimeError: oom
+____ TestCheckpointManager.test_refused_restore_preserves_prepared_dp_rank _____
+
+self = <test_scheduler_checkpoint_manager.TestCheckpointManager testMethod=test_refused_restore_preserves_prepared_dp_rank>
+
+    def test_refused_restore_preserves_prepared_dp_rank(self):
+        """An early restore must let the pending prepare finish on every DP rank."""
+        tokenizer, ranks, calls = _server(True, False)
+        self.assertEqual(_prepare(tokenizer).state, CheckpointState.PREPARING)
+
+        out = _restore(tokenizer)
+        self.assertFalse(out.success)
+        self.assertEqual(out.state, CheckpointState.PREPARING)
+>       self.assertEqual(ranks[0].state, CheckpointState.PREPARED)
+E       AssertionError: <CheckpointState.RUNNING: 'running'> != <CheckpointState.PREPARED: 'prepared'>
+
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py:199: AssertionError
+=========================== short test summary info ============================
+FAILED test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_failure_on_a_tp_rank_that_does_not_reply_is_reported
+FAILED test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_refused_restore_preserves_prepared_dp_rank
+========================= 2 failed, 10 passed in 7.42s =========================

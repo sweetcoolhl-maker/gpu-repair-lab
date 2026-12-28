@@ -1,0 +1,26 @@
+case,route,code,reply,rank0,rank1,rpc,callbacks,message
+poll,prepare,200,preparing,prepared,preparing,STATE|STATE|PREPARE,pause|release,
+poll,status,503,preparing,prepared,preparing,STATE,,
+poll,status,200,prepared,prepared,prepared,STATE,,
+poll,restore,200,running,running,running,STATE|RESTORE,resume_kv|resume_kv|continue,
+poll,restore,200,running,running,running,STATE|RESTORE,,
+early,prepare,200,preparing,prepared,preparing,STATE|STATE|PREPARE,pause|release,
+early,status,503,preparing,prepared,preparing,STATE,,
+early,restore,400,preparing,running,preparing,STATE|RESTORE,resume_kv,Cannot restore while preparing
+early,status,503,restoring,running,prepared,STATE,,
+early,restore,200,running,running,running,STATE|RESTORE,resume_kv|continue,
+early,restore,200,running,running,running,STATE|RESTORE,,
+boundary,prepare,200,preparing,prepared,preparing,STATE|STATE|PREPARE,pause|release,
+boundary,status,503,preparing,prepared,preparing,STATE,,
+boundary,restore,200,running,running,running,STATE|RESTORE,release|resume_kv|resume_kv|continue,
+boundary,status,503,running,running,running,STATE,,
+boundary,restore,200,running,running,running,STATE|RESTORE,,
+boundary,restore,200,running,running,running,STATE|RESTORE,,
+partial,prepare,200,prepared,prepared,prepared,STATE|STATE|PREPARE,pause|release|release,
+partial,status,503,restoring,running,prepared,STATE,,
+partial,restore,200,running,running,running,STATE|RESTORE,resume_kv|continue,
+partial,restore,200,running,running,running,STATE|RESTORE,,
+failed_tp,prepare,500,failed,prepared,failed,STATE|STATE|PREPARE,pause|release,Failed to prepare for the checkpoint: oom
+failed_tp,status,500,failed,prepared,failed,STATE,,Failed to prepare for the checkpoint: oom
+failed_tp,restore,400,failed,running,failed,STATE|RESTORE,resume_kv,Failed to prepare for the checkpoint: oom
+failed_tp,restore,400,failed,running,failed,STATE|RESTORE,,Failed to prepare for the checkpoint: oom

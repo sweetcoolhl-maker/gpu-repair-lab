@@ -1,0 +1,43 @@
+{
+  "upstream": "eefd3368f5a670e2969a9718e2662d49308f0314",
+  "archive_sha256": "c8f42717ca82ec687604465c6b60e76f6fe1e0b1c5809f68d03d5173ce95bd3c",
+  "patch_sha256": "c1df31b3b632042538acfc9f0078a3502a8b0df241234a01da91763a8947ad21",
+  "variants": {
+    "main": {
+      "exit": 0,
+      "passed": 10,
+      "failed": [],
+      "sha256": {
+        "python/sglang/srt/managers/io_struct.py": "c1b88e7004044515194c169a26d70a8c6fd93419b31c373cfd0ebce5e65c875f",
+        "python/sglang/srt/managers/scheduler_components/checkpoint_manager.py": "62af1e95c837c4e05c16d60f0fe9bcac46e7a7313fd809af8f8a0b690d46c3fe",
+        "python/sglang/srt/managers/tokenizer_control_mixin.py": "45e16154c8cdfd3fed5e07736a31a5e14dfc1ed0f951c04c9a400945f142c269",
+        "test/registered/unit/managers/test_scheduler_checkpoint_manager.py": "69e4ff00f19a6436c7a2e443fcf4e08499e869d9312639f2590dec3033b9bc39"
+      }
+    },
+    "tests-only": {
+      "exit": 1,
+      "passed": 10,
+      "failed": [
+        "test_failure_on_a_tp_rank_that_does_not_reply_is_reported",
+        "test_refused_restore_preserves_prepared_dp_rank"
+      ],
+      "sha256": {
+        "python/sglang/srt/managers/io_struct.py": "c1b88e7004044515194c169a26d70a8c6fd93419b31c373cfd0ebce5e65c875f",
+        "python/sglang/srt/managers/scheduler_components/checkpoint_manager.py": "62af1e95c837c4e05c16d60f0fe9bcac46e7a7313fd809af8f8a0b690d46c3fe",
+        "python/sglang/srt/managers/tokenizer_control_mixin.py": "45e16154c8cdfd3fed5e07736a31a5e14dfc1ed0f951c04c9a400945f142c269",
+        "test/registered/unit/managers/test_scheduler_checkpoint_manager.py": "be3fee7cf3a974041eb6633c1c81960aed125079a5a00eb01f58fab4f89e24eb"
+      }
+    },
+    "all": {
+      "exit": 0,
+      "passed": 12,
+      "failed": [],
+      "sha256": {
+        "python/sglang/srt/managers/io_struct.py": "c1b88e7004044515194c169a26d70a8c6fd93419b31c373cfd0ebce5e65c875f",
+        "python/sglang/srt/managers/scheduler_components/checkpoint_manager.py": "62af1e95c837c4e05c16d60f0fe9bcac46e7a7313fd809af8f8a0b690d46c3fe",
+        "python/sglang/srt/managers/tokenizer_control_mixin.py": "71c9ab79dfbea23f787b606cd47bdff6f3dd0594032e308740fa0519ee8e7f8e",
+        "test/registered/unit/managers/test_scheduler_checkpoint_manager.py": "be3fee7cf3a974041eb6633c1c81960aed125079a5a00eb01f58fab4f89e24eb"
+      }
+    }
+  }
+}

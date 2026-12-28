@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python
+rootdir: <source>/test
+configfile: pytest.ini
+collecting ... collected 10 items
+
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_continue_queries_the_scheduler_only_after_a_prepare PASSED [ 10%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_failed_release_latches PASSED [ 20%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_failure_on_a_tp_rank_that_does_not_reply_is_reported PASSED [ 30%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_pipeline_answers_every_redelivered_restore PASSED [ 40%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_pipeline_reports_prepared_only_once_every_stage_released PASSED [ 50%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_pipeline_restore_answers_after_every_stage_resumed PASSED [ 60%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_prepare_releases_kv_cache_only_after_pause_and_drain PASSED [ 70%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_restore_continues_only_the_pause_of_its_cycle PASSED [ 80%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_tp_ranks_release_together PASSED [ 90%]
+test/registered/unit/managers/test_scheduler_checkpoint_manager.py::TestCheckpointManager::test_undrainable_retract_is_refused_on_every_dp_rank PASSED [100%]
+
+============================== 10 passed in 7.41s ==============================

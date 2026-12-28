@@ -1,0 +1,9 @@
+python 3.12.14 system Darwin arm64
+torch 2.15.0 pytest 9.2.0
+torch_cuda_available False torch_mps_available True
+upstream_platform_stubs_active True
+sglang_platform CpuSRTPlatform
+c1b88e7004044515194c169a26d70a8c6fd93419b31c373cfd0ebce5e65c875f python/sglang/srt/managers/io_struct.py
+62af1e95c837c4e05c16d60f0fe9bcac46e7a7313fd809af8f8a0b690d46c3fe python/sglang/srt/managers/scheduler_components/checkpoint_manager.py
+45e16154c8cdfd3fed5e07736a31a5e14dfc1ed0f951c04c9a400945f142c269 python/sglang/srt/managers/tokenizer_control_mixin.py
+69e4ff00f19a6436c7a2e443fcf4e08499e869d9312639f2590dec3033b9bc39 test/registered/unit/managers/test_scheduler_checkpoint_manager.py

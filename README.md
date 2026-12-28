@@ -1,8 +1,14 @@
 # GPU Repair Lab
 
+## SGLang checkpoint restore regression
+
+[Review the candidate](sglang-restore/README.md) · [PR draft](sglang-restore/PR_BODY.md) · [Patch](sglang-restore/restore.patch) · [Reproduce](sglang-restore/evidence/README.md)
+
+A refused restore can resume a prepared rank. After the last peer drains, the original API reports **503 restoring** where the patch reports **200 prepared**. A client that follows the documented polling sequence sees the same successful behavior in both versions. The candidate passes all 12 registered checkpoint tests and preserves redelivery. These are control-plane results. Production frequency and GPU impact are unknown.
+
 ## Can training actually use the returned devices?
 
-A [small SGLang patch](handback/sglang.patch) prevents a refused checkpoint restore from resuming KV on already prepared peers. Across **44** mixed DP/TP readiness cases, the original control path issued 117 partial resumes. The patch issued zero, with no extra normal-path fan-out. A fresh client preflight also avoided those cases but could become stale.
+An [earlier version of the SGLang patch](handback/sglang.patch) prevents a refused checkpoint restore from resuming KV on already prepared peers. Across **44** mixed DP/TP readiness cases, the original control path issued 117 partial resumes. The patch issued zero, with no extra normal-path fan-out. A fresh client preflight also avoided those cases but could become stale.
 
 A separate CPU test follows Dynamo's Python WorkerDrain through a real process lock to a PyTorch DDP optimizer step. In 30 injected cases every current-generation report said success while a resource remained held. Actual acquisition caught all 30. Two other campaigns paired 2,352 training trials and measured the time spent holding incomplete groups. GPU performance remains unmeasured.
 
