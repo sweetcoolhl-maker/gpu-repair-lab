@@ -35,10 +35,10 @@ var modes = []Mode{
 
 type Req struct {
 	Invocation
-	done, delivered  int
-	first, last, gap float64
-	copied, failed   bool
-	intervals        []float64
+	done, delivered           int
+	first, last, gap          float64
+	copied, failed, withdrawn bool
+	intervals                 []float64
 }
 
 func (r *Req) emit(now, step float64, n int, detail bool) {
@@ -205,9 +205,29 @@ type Rescue struct {
 	ready float64
 }
 
+func kvSize(r *Req) float64 { return float64(((r.prompt+r.done-1+15)/16)*16) / 8192. }
+
+// Optional estimate for the whole live batch. Only current KV size and
+// remaining nonpreemptible work are visible to the decision.
+type AllowTransfer func(inflight, gib float64) bool
+
 func evacuate(w *Worker, t float64, c Mode, s *Stats, q *[]Rescue) {
+	evacuateWith(w, t, c, s, q, nil)
+}
+
+func evacuateWith(w *Worker, t float64, c Mode, s *Stats, q *[]Rescue, allow AllowTransfer) {
 	cur := math.Max(t, w.ready)
+	if allow != nil && c.bandwidth > 0 {
+		size := 0.
+		for _, r := range w.live {
+			size += kvSize(r)
+		}
+		if !allow(cur-t, size) {
+			c.bandwidth = 0
+		}
+	}
 	for _, r := range w.live {
+		r.withdrawn = true
 		if r.arrival >= 0 {
 			s.recalls++
 		}
@@ -224,7 +244,7 @@ func evacuate(w *Worker, t float64, c Mode, s *Stats, q *[]Rescue) {
 			}
 			r.done = 0
 		} else if c.bandwidth > 0 {
-			size := float64(((r.prompt+r.done-1+15)/16)*16) / 8192.
+			size := kvSize(r)
 			cur += size / c.bandwidth
 			if t < period {
 				s.kv += size
@@ -258,7 +278,9 @@ func admitAt(t, lead float64) float64 {
 }
 
 func serve(src []Invocation, prev, length, next int, c Mode, m *Model, detail bool, base int) (Stats, []Req) {
-	lead := 0.
+	return serveWith(src, prev, length, next, c, m, detail, base, nil, 0)
+}
+func serveWith(src []Invocation, prev, length, next int, c Mode, m *Model, detail bool, base int, allow AllowTransfer, lead float64) (Stats, []Req) {
 	if c.name == "drain2" {
 		lead = 2
 	}
@@ -313,7 +335,7 @@ func serve(src []Invocation, prev, length, next int, c Mode, m *Model, detail bo
 				if event.on {
 					ws[k] = Worker{active: true, ready: event.at + c.start}
 				} else {
-					evacuate(&ws[k], event.at, c, &stats, &waiting)
+					evacuateWith(&ws[k], event.at, c, &stats, &waiting, allow)
 				}
 			}
 			sort.SliceStable(waiting, func(i, j int) bool { return waiting[i].ready < waiting[j].ready })

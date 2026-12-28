@@ -1,5 +1,19 @@
 # GPU Repair Lab
 
+## Would the reader actually run out of text?
+
+A 250 ms gap is a useful diagnostic, with no universal link to perceived waiting. Of 78 previously flagged public A40 records, **4** exceeded 100 ms cumulative waiting for a modeled 10-token/s reader using all available text. **62** exceeded it when useful lead was capped at two seconds. Neither number is a user rating.
+
+Four matched SwapServe strategies at two loads show lower mean first-token delay with pinned host recovery versus disk reload, and with prefetch versus keeping state alone. A separate CPU replay tests 320 forced returns. Even a 10% transfer-rate error breaks a tight release budget.
+
+The offline checker accepts vLLM detailed results or Planner Gym request JSONL. It reports uncertainty when streamed event sizes are missing. Try the synthetic example with plain Python.
+
+```sh
+python3 -m flow.audit flow/example.json --rate 10 --budget-ms 100 --events
+```
+
+[中文研究结论](FLOW.md) · [Methods and CLI](FLOW_METHODS.md) · [Protocol](FLOW_PROTOCOL.md) · [Results](flow/results/) · [Tests](test_flow.py)
+
 ## Does a smaller GPU shortfall help inference?
 
 At the same promised loan volume, the earlier 28.87% reduction in missing GPUs came with **46.13% more replica starts** in a partial-shrink replay. After matching occupied GPU seconds, only 2 of 10 workloads gained any SLO attainment. Neither gained more than 0.000014 percentage points. Keep the capacity heuristic in shadow evaluation.
