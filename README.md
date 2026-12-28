@@ -1,5 +1,17 @@
 # GPU Repair Lab
 
+## Does Dynamo need every frontend to acknowledge withdrawal?
+
+[Issue #19705](https://github.com/ai-dynamo/dynamo/issues/19705) asks how to borrow training GPUs for inference. In a native two-frontend CPU check with one deliberately stale discovery view, enabling one migration recovered **24/24** requests versus **22/24** with migration disabled at either tested grace. Each configuration ran once.
+
+In a separate paired replay over 5,637 arrivals, immediate closure with a viable retry path drained **1.17 s sooner** on average than waiting for dispatch receipts, at matched first-token attainment. With retries disabled, receipts saved **608 ms** against a hindsight-tuned quiet timer. Both reached drained within five seconds in **160/192** rounds. No GPU handback speedup is established.
+
+```sh
+python3 withdrawal/native/verify_native.py
+```
+
+[中文结论](WITHDRAWAL.md) · [Reproduction](WITHDRAWAL_METHODS.md) · [Linux transport](withdrawal/native/) · [Protocol](WITHDRAWAL_PROTOCOL.md) · [Validation](withdrawal/results/validation.csv)
+
 ## Would the reader actually run out of text?
 
 A 250 ms gap is a useful diagnostic, with no universal link to perceived waiting. Of 78 previously flagged public A40 records, **4** exceeded 100 ms cumulative waiting for a modeled 10-token/s reader using all available text. **62** exceeded it when useful lead was capped at two seconds. Neither number is a user rating.

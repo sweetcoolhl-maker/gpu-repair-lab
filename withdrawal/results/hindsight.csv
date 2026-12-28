@@ -1,0 +1,5 @@
+regime,policy,trials,offered,completed,failed,ttft_ok,late_admits,rejected,retries,recovered,acks,after_drain,unreachable,mean_ttft_ms,mean_closed_ms,mean_drained_ms,p95_drained_ms,by_1s,by_5s
+mixed,fixed3339,192,5637,5637,0,5617,202,0,0,0,0,0,0,190.49,3339,4127.85,7612,0,160
+mixed,quiet1962,192,5637,5637,0,5617,202,0,0,0,0,0,0,190.49,2420.69,3421.36,7612,0,160
+shift,fixed4806,192,5637,5637,0,5617,241,0,0,0,0,0,0,189.79,4806,5247.95,8305,0,156
+shift,quiet3801,192,5637,5637,0,5617,241,0,0,0,0,0,0,189.79,4087.11,4639.32,8305,0,156
