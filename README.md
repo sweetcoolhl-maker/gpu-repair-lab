@@ -1,5 +1,17 @@
 # GPU Repair Lab
 
+## Can interruptible inference use a training recovery window?
+
+**A busy borrowed GPU can save very little work.** Under a favorable storage estimate, the median conversation window was 18.42 s. After charging for weight activation and return, the simulated borrower computed for 13.39 s. The median net capacity credit per opportunity was just 0.32 GPU-s. With code traffic the median window saw zero compute. Holding out storage samples reversed the conversation result.
+
+The new experiment compares continuous batching, time budgets, storage hints, KV transfer and whole-gang delays. With the same storage hint, adding prompt admission won five of ten conversation replays on net capacity. A separate reanalysis checks public A40 switch and client logs. These data do not establish the frequency of reusable windows in a production cluster.
+
+[中文结论与反例](INFERENCE.md) · [Methods and reproduction](INFERENCE_METHODS.md) · [Original plan](INFERENCE_PROTOCOL.md) · [Paired results](inference/paired.csv) · [Go replay](inference/engine/)
+
+```sh
+python3 inference_study.py  # offline, Python standard library and Go
+```
+
 ## When several jobs restart, should the scheduler intervene?
 
 **First separate storage ordering from the ability to reuse waiting GPUs.** Of 3,805 public Philly multi-host retries, 115 had another job retry in the same second. The trace cannot establish checkpoint reads or congestion. We pair those clocks with independent MLCommons Storage samples, test two local CPU checkpoint readers and stress the limits of delayed GPU binding.
@@ -134,4 +146,4 @@ The first reads the seven original CSVs offline. The second downloads four SHA-2
 
 * [OpenB v2023](https://github.com/alibaba/clusterdata/tree/3858992ca41bf92082e6d6522ddf0bebd14e838b/cluster-trace-gpu-v2023) supplies resource shapes. Both variants share a base. Synthetic failures, ordering and return waves are ours.
 * Weng et al., [Beware of Fragmentation](https://www.usenix.org/conference/atc23/presentation/weng), USENIX ATC 2023. We call the original [FGD scoring code](https://github.com/hkust-adsl/kubernetes-scheduler-simulator/blob/8f3d6417353c5083c6d56617f255fadd8dc306bc/pkg/simulator/plugin/fgd_score.go#L62-L86) and BestFit function in the static recovery panel. The return experiment is a new benchmark with its own filters and tie breaks. No endorsement by the authors, reproduction of their end-to-end results, Kubernetes deployment or GPU execution is implied.
-* Original study code is [Apache-2.0](LICENSE). Upstream code and trace inputs remain under their own terms and are downloaded separately.
+* Original study code is [Apache-2.0](LICENSE). Upstream code and data retain their own terms. The [inference ledger](INFERENCE_METHODS.md) identifies derived Azure request tables, Vidur timings and the licenses that apply. Original archives and logs are downloaded separately.
