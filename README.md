@@ -1,5 +1,17 @@
 # GPU Repair Lab
 
+## Does a smaller GPU shortfall help inference?
+
+At the same promised loan volume, the earlier 28.87% reduction in missing GPUs came with **46.13% more replica starts** in a partial-shrink replay. After matching occupied GPU seconds, only 2 of 10 workloads gained any SLO attainment. Neither gained more than 0.000014 percentage points. Keep the capacity heuristic in shadow evaluation.
+
+In separate public SwapServe GPU records, **78 of 244** requests meeting the first-token and mean token-time targets still had a gap above 250 ms. The local audit checks vLLM detailed results and Dynamo Planner Gym request records, including failures and incomplete gap evidence. It needs only Python. The capacity and inference traces were recorded separately.
+
+```sh
+python3 -m shrink.audit vllm shrink/example.json
+```
+
+[中文结论](SHRINK.md) · [Run the audit and study](SHRINK_METHODS.md) · [Design](SHRINK_PROTOCOL.md) · [Results](shrink/results/) · [CLI](shrink/audit.py) · [Tests](test_shrink.py)
+
 ## Can the scheduler see a tail shift in time?
 
 With six decisions of feedback delay, a cumulative detector missed 66.65% of simulated changes from 1% to 2% risk over 300 steps at a 5% false-alarm budget. An isolated first spike was indistinguishable from the paired null until feedback arrived.
