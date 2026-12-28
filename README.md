@@ -1,5 +1,18 @@
 # GPU Repair Lab
 
+## When can training safely take the GPUs back?
+
+**A timeout stops a local wait. A remote sleep can still finish later.** We replayed pinned verl manager, replica and server methods using two local Ray CPU actors. Waiting for sibling operations handled the ordinary exception. Cancelling the local wait and immediately reversing the transition still let an older sleep land after routing resumed. Retaining the transition was enough for this case.
+
+With independent writers, checking a worker and reserving it in the same call matched a two-round protocol on the fault suite. It saved a round on success and required extra cleanup on rejection. A single serialized owner also worked in the bounded model. Neither a response timer nor a reservation proves a GPU will be available by a hard deadline.
+
+[中文研究报告](RETURN.md) · [Protocol](RETURN_PROTOCOL.md) · [Methods and replay](RETURN_METHODS.md) · [Fault outcomes](handover/results/faults.csv) · [GPU log audit](handover/results/gpu.csv) · [Prototype](handover/protocol.py)
+
+```sh
+python3 -m unittest test_handover
+python3 -m handover.study  # offline checks on published observations
+```
+
 ## Can interruptible inference use a training recovery window?
 
 **A busy borrowed GPU can save very little work.** Under a favorable storage estimate, the median conversation window was 18.42 s. After charging for weight activation and return, the simulated borrower computed for 13.39 s. The median net capacity credit per opportunity was just 0.32 GPU-s. With code traffic the median window saw zero compute. Holding out storage samples reversed the conversation result.

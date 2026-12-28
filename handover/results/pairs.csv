@@ -1,0 +1,9 @@
+fault,comparison,metric,claim_minus_other_median_us,claim_faster,claim_slower
+clean,inspect,elapsed_us,-540.0,249,1
+clean,inspect,settled_us,-539.5,249,1
+clean,snapshot,elapsed_us,54.5,33,217
+clean,snapshot,settled_us,55.0,32,217
+disabled,inspect,elapsed_us,5.5,109,139
+disabled,inspect,settled_us,577.0,0,250
+disabled,snapshot,elapsed_us,55.5,27,223
+disabled,snapshot,settled_us,632.5,0,250

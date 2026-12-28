@@ -1,0 +1,7 @@
+fault,policy,n,p50_us,p95_us,p99_us,max_us,settled_p50_us,settled_p95_us,calls,over_1ms,over_2ms
+clean,snapshot,250,526.0,662,1048,2015,527.0,663,2.0,3,1
+clean,inspect,250,1136.0,1341,1744,2715,1136.5,1341,4.0,250,1
+clean,claim,250,582.0,749,1131,2523,582.0,750,2.0,4,1
+disabled,snapshot,250,522.0,643,910,1612,522.5,644,2.0,2,0
+disabled,inspect,250,580.0,759,1102,1708,580.5,760,2.0,4,0
+disabled,claim,250,579.5,708,1314,1656,1156.0,1417,4.0,3,0
