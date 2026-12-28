@@ -1,0 +1,10 @@
+{
+  "candidates": 3950,
+  "initial": 3461,
+  "invalid_pair": 250,
+  "jobs": 117325,
+  "retry": 3805,
+  "retry_groups": 1475,
+  "single_waiting": 85664,
+  "supply": 21836
+}

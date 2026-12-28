@@ -1,0 +1,6 @@
+{
+  "closed/NVIDIA/results/aistore-12n-oci-bm-denseio-e5-128-16client/checkpointing/llama3-1t/20260718_032823/dlio.log": "438f433206ef6562bd0d621914eb99baf3145275a7583f1663b3743cc0bea3cc",
+  "closed/NVIDIA/results/aistore-12n-oci-bm-denseio-e5-128-16client/checkpointing/llama3-405b/20260718_015921/dlio.log": "dda0742c86fbc6c39972b94e3ad14586a73ed78e837ebe5cf33167551ca8ca74",
+  "closed/NVIDIA/results/aistore-12n-oci-bm-denseio-e5-128-1client/checkpointing/llama3-8b/20260718_013114/dlio.log": "9736f2da834dfa81ef30a32dafc094f7529d7e121d2c202b483491f907c05cfc",
+  "closed/NVIDIA/results/aistore-12n-oci-bm-denseio-e5-128-8client/checkpointing/llama3-70b/20260718_014332/dlio.log": "124bc70fb4925f8b6383e56927978dbe191376965d68b7b820e6f2b1f4e44ce5"
+}

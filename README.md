@@ -1,5 +1,18 @@
 # GPU Repair Lab
 
+## When several jobs restart, should the scheduler intervene?
+
+**First separate storage ordering from the ability to reuse waiting GPUs.** Of 3,805 public Philly multi-host retries, 115 had another job retry in the same second. The trace cannot establish checkpoint reads or congestion. We pair those clocks with independent MLCommons Storage samples, test two local CPU checkpoint readers and stress the limits of delayed GPU binding.
+
+A deliberately saturated model reduces GPU-weighted wait by 4.46% through storage-side admission alone. Issuing identical tickets from the scheduler adds nothing. Using the wait to run other work only helps under specific assumptions about saved progress and GPU handoff time. This is a simulation and a local mechanism test, not a fleet speedup or an official benchmark score.
+
+[中文结论、论文及上游实现](JOINT.md) · [Methods and reproduction](JOINT_METHODS.md) · [Design](JOINT_PROTOCOL.md) · [Results](joint/summary.csv) · [Dispatch tradeoffs](joint/fill.csv) · [Production log audit](joint_observe.py)
+
+```sh
+python3 -m unittest test_joint
+python3 joint_study.py  # offline, standard library
+```
+
 ## Does checkpoint cleanup need a scheduler?
 
 **Keep known recovery sources safe in the runtime first.** Two training reports describe losing an explicit source. Neither gives a production rate. We checked the removal predicate before and after Lightning's remote-path fix in 20 file cases.
