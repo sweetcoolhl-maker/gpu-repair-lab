@@ -1,5 +1,21 @@
 # GPU Repair Lab
 
+## Can the preempted job actually recover?
+
+**The earlier 24.9% depended on constructed fast paths.** A hot-first rule reproduces all 5,034 original finish-first decisions. With the same information, optimizing total disruption saves another 0.234% in that model. A partial-read control erases the route benefit when reading a missing shard overlaps the peer transfer.
+
+* **Commit.** With a local PyTorch DCP writer stopped mid-overwrite, a successful load returned step-10 weights with step-7 momentum. Independent reproduction of [an upstream issue](https://github.com/pytorch/pytorch/issues/204632). Writing a new generation before switching a pointer avoided all four interruption cases.
+* **Reachability.** Four CPU/Gloo processes ran NVIDIA NVRx discovery and planning. After deliberately changing the replication groups, 8 of 9 globally complete inventories had no executable fixed plan. Reusing writer groups recovered all 9 when permitted. In the larger enumeration simple greedy replacement matched exact assignment on feasibility.
+* **Decision.** On a synthetic three-job grid, the best fresh decision saved 705 replay steps over last-save order under fixed changed groups. Across the separate grid of one additional failure per event it lost 64 steps in total. A conservative rule protected the reference by never switching in that configuration.
+* **Cost.** Reusing verified reads helped when a selected file disappeared. In separate healthy-path controls, agreement and hashing more than doubled the local 3 MiB read-path latency. No fleet-level or GPU speedup is established.
+
+[中文报告与反例](STATE.md) · [Methods](STATE_METHODS.md) · [Protocol](STATE_PROTOCOL.md) · [Raw evidence](evidence/) · [Audit output](STATE_RESULTS.txt)
+
+```sh
+python3 -m unittest -v test_state
+python3 state_study.py --quick  # standard library, recorded native outcomes
+```
+
 ## Follow-up · Is preserving card identity worth it?
 
 **Recommendation after testing stronger baselines: use device identity for validation. Start with legal host affinity for placement.** The earlier 0.55% was a FIFO remainder relative to a waiting subset. It does not measure the value of retaining card assignments.
